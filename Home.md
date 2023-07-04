@@ -1,7 +1,9 @@
-Welcome to the Database wiki!
+> # Types of Database
 
-# iscs
-   ## fdvf
-  dvsd
+**Oracle**: Oracle Database is a robust and feature-rich RDBMS that has been widely used in enterprise environments for many years. It offers a comprehensive set of tools, high scalability, and advanced features for data security, availability, and performance. Oracle has its own programming language called PL/SQL and supports various operating systems. It is known for its reliability, but it can be more expensive compared to other options.
 
+**Microsoft SQL Server**: SQL Server is Microsoft's relational database management system designed to run on the Windows operating system. It offers a range of editions, including the free Express edition and the more advanced Enterprise edition. SQL Server integrates well with other Microsoft products and technologies, making it a popular choice for organizations already using Microsoft infrastructure. It provides features like high availability, robust security, and easy integration with development tools like .NET.
 
+**MySQL**: MySQL is an open-source RDBMS known for its simplicity, ease of use, and scalability. It is widely used in web applications and is often the default choice for small to medium-sized projects due to its lightweight nature. MySQL is compatible with various operating systems and supports multiple programming languages. It offers good performance and can handle a large number of concurrent connections. However, some advanced features found in enterprise-grade databases may be lacking in MySQL.
+
+**PostgreSQL**: PostgreSQL, often referred to as Postgres, is an open-source RDBMS known for its reliability, stability, and extensibility. It provides advanced features, such as support for complex data types, full-text search, and geospatial data processing. PostgreSQL is highly customizable and has a strong focus on standards compliance. It has a vibrant community and offers a wide range of extensions and add-ons. PostgreSQL is suitable for both small and large-scale applications and is often chosen for its robustness and flexibility.
