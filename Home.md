@@ -1,3 +1,9 @@
+> # Database - Database Management System(DBMS)
+= The collections of programs that enable the users to access the database and manipulate, retrieve data to the users.
+
+
+
+
 > # Types of Database
 
 1. **Relational Databases (RDBMS)**: Relational databases are based on the relational model and use tables to store data. They organize data into rows and columns, and relationships between tables are established using primary and foreign keys. Examples of relational database management systems (RDBMS) include Oracle, Microsoft SQL Server, MySQL, and PostgreSQL.
@@ -36,3 +42,13 @@
 4. **Oracle Database Cloud Service**: Oracle also offers cloud-based database services, such as Oracle Autonomous Database, which provides automated administration and self-patching capabilities. The cloud service options include Oracle Database as a Service (DBaaS) and Oracle Database on Oracle Cloud Infrastructure (OCI).
 
 To access and use Oracle Database, you will typically need to download and install the Oracle Database software from the Oracle website. During installation, you will configure settings such as the installation directory, administrative credentials, and network connectivity. After installation, you can connect to the Oracle Database using SQL*Plus, SQL Developer, or other client tools provided by Oracle.
+
+
+> # Database
+
+* **What is Data?**
+= Data means the information that we store somewhere to use later.
+EG - If you type something in a notebook, it is data, or if you store something in a text file, or into an Excel spreadsheet, or into some other places like databases, they are all called `data`. Whatever information you store somewhere is called `Data`. 
+
+
+For example, you are using your phones and using lots of applications. All your actions produce some data in some databases.
