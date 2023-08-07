@@ -44,11 +44,3 @@
 To access and use Oracle Database, you will typically need to download and install the Oracle Database software from the Oracle website. During installation, you will configure settings such as the installation directory, administrative credentials, and network connectivity. After installation, you can connect to the Oracle Database using SQL*Plus, SQL Developer, or other client tools provided by Oracle.
 
 
-> # Database
-
-* **What is Data?**
-= Data means the information that we store somewhere to use later.
-EG - If you type something in a notebook, it is data, or if you store something in a text file, or into an Excel spreadsheet, or into some other places like databases, they are all called `data`. Whatever information you store somewhere is called `Data`. 
-
-
-For example, you are using your phones and using lots of applications. All your actions produce some data in some databases.
