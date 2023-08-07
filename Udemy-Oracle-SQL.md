@@ -8,7 +8,7 @@ EG - If you type something in a notebook, it is data, or if you store something 
 For example, you are using your phones and using lots of applications. All your actions produce some data in some databases.
 
 * **What is Database?**
-= A database  is basically a place where we store an organized collection of data. This means it is an electronic system that allows us to store the data, then easily access to it, manipulate it, or retrieve it efficiently.
+= A database  is basically a place where we store an organized collection of data. This means it is an electronic system that allows us to store the data, then easily access it, manipulate it, or retrieve it efficiently.
 
 In real usage, a database consists of storage, memory, processor, and software.
 So with this software, we can easily store and organize our data into that storage devices.
@@ -31,6 +31,121 @@ We'll discuss major 4 types of them:-
 
 These are the 4 most known database management systems, but the most used one is the relational database management system, which is also called RDBMS, and Oracle uses RDBMS in their databases.
 
+The [RDBMS](https://www.javatpoint.com/what-is-rdbms) system manages the relational data. Oracle Database is the most famous relational database system (RDBMS) because it shares the largest part of a market among other relational databases. Some other popular relational databases are MySQL, DB2, SQL Server, PostgreSQL, etc.
+
+> # Oracle
+* Oracle database is a relational database management system (RDBMS) from Oracle Corporation.
+
+* Oracle database is a relational database management system. It is also called OracleDB, or simply Oracle. It is produced and marketed by Oracle Corporation. It was created in 1977 by Lawrence Ellison and other engineers. It is one of the most popular relational database engines in the IT market for storing, organizing, and retrieving data.
+
+* Oracle database was the first DB designed for enterprise grid computing and data warehousing. Enterprise grid computing provides the most flexible and cost-effective way to manage information and applications. It uses SQL queries as a language for interacting with the database.
+
+## Editions of Oracle database
+
+Oracle database is compatible with a wide range of platforms such as Windows, UNIX, Linux, and macOS. It supports several operating systems like IBM AIX, HP-UX, Linux, Microsoft Windows Server, Solaris, SunOS, macOS, etc. In the late 1990s, Oracle began supporting open platforms like GNU/Linux.
+
+The following is a list of Oracle database editions in order of priority:
+
+**Enterprise Edition:** It is the most robust and secure edition. It offers all features, including superior performance and security.
+
+**Standard Edition:** It provides the base functionality for users that do not require Enterprise Edition's robust package.
+
+**Express Edition (XE):** It is the lightweight, free, and limited Windows, and Linux edition.
+Oracle Lite: It is designed for mobile devices.
+
+**Personal Edition:** It's comparable to the Enterprise Edition but without the Oracle Real Application Clusters feature.
+
+## The Oracle Corporation
+
+* Oracle Corporation is the largest software company to develop and markets computer software applications for business. The company is best known for its Oracle database products and, more recently, cloud products and services. Its relational database was the first to support SQL, which has since become the industry standard.
+
+* Oracle database is one of the most trusted and widely used relational database engines. The biggest rival of the Oracle database is Microsoft's SQL Server.
+
+## History of Oracle
+
+**Oracle Corporation was founded by Lawrence Ellison (Larry Ellison), Bob Miner, Ed Oates, and Bruce Scott in August 1977.** They have a lot of experience in building database programs for several companies and build their first project (a special database program) for the **CIA (Central Intelligence Agency)**. Oracle was named after "Project Oracle," a project for one of their clients named Central Intelligence Agency, and the company that created Oracle was called **Systems Development Labs (SDL)**. Systems Development Labs was renamed Relational Software Inc. (RSI) in 1978 to expand its market for the new database. They again changed the name of the company from RSI to Oracle Systems Corporation in 1982.
+
+The first commercially available RDBMS named **Oracle V2 (Version 2)** was built using PDP-11 assembler language (SQL-based RDBMS). Although they already developed a commercial RDBMS in 1977, it wasn't available for purchase until 1979, when Oracle version 2 was released.
+
+**In 1983**, Oracle database portable version named "Oracle version 3" was released. This version was written in the C programming language. It was the first relational database that can run in mainframes, minicomputers, PCs, or any hardware with a C compiler. It also supports SQL queries and transaction execution.
+
+The other subsequent versions are:
+
+**In 1984**, Oracle 4 was released that supports Transactions [Commit/Rollback], export/import utilities, and the report writer.
+
+**In 1985**, Oracle 5 was released, which provides support for Client-Server Architecture. This new feature has the capability to connect the client's software to a database server through a network.
+
+**In 1989**, Oracle 6 added support for PL/SQL language. It also comes with new features such as OLTP high-speed systems, hot backup capability, and row-level locking.
+
+**In 1992**, Oracle 7 was released. This version comes to the market as a result of four years of hard work and two years of customer testing. It added some exciting features and capabilities in the area of security, administration, development, and performance.
+
+**In 1997**, Oracle 8 was released. This version comes with the support of ORDBMS which was designed to work with Oracle's network computer (NC). It also added support for Java, HTML, and OLTP.
+
+**In 1998**, Oracle 8i was released. Here 'I' stands for Internet. It was the first database version that added support for Web technologies such as Java and HTTP.
+
+**In 2001**, Oracle 9i was released with 400 new features such as XML, RAC (Real Application Clusters), etc. These features reduce database size and provide high availability & enhanced performance.
+
+**In 2003**, Oracle 10g was released with grid computing technology means grid. It was the first version that supports 64-bit LINUX OS.
+
+**In 2006**, Oracle 11g was released. This version comes with new features such as Oracle Database Replay, Transaction Management using Log Miner, Virtual Column Partitioning, Case sensitive passwords, Online Patching, Parallel Backups on the same file using RMAN, and many others.
+
+**In July 2014**, Oracle 12C was released with Cloud support.
+
+**In Feb 2018**, Oracle 18 C was released. This version was the world's first autonomous database.
+
+## Importance of Oracle
+
+* It is one of the oldest database management companies in the world. It has always focused on enterprise needs and kept up with the newest technological developments. As a result, its products are constantly updated with new features. For example, the most recent Oracle database, 19C, is also available on Oracle Cloud. Oracle allows users to select from various database editions to meet their specific demands with a cost-effective solution.
+
+## Oracle Database Features
+
+Oracle database manages data with the help of an open, complete, and integrated approach. The following are features that complete the demand for powerful database management:
+
+![what-is-oracle](https://github.com/DhrupalCS/Database/assets/138115821/7d520696-cd18-4a3c-8202-7e225bbd77f3)
+
+**Availability**: It is never offline or out of service which means supported 24*7 availability of the database. It provides high availability of databases because of the Oracle Data Guard functionality. This functionality allows using of the secondary database as a copy of the primary database during any failure. As a result, all normal processes such as backups and partial failures do not interrupt the database from being used.
+
+**Security**: Oracle has a mechanism for controlling and accessing the database to prevent unauthorized access. It provides high security because of the Oracle Advanced Security features. It offers two solutions to protect databases that are TDE (Transparent Data Encryption) and Data Redaction. TDE supports data encryption both at the source and after export. Redaction is performed at the application level. Oracle has some other security features like Oracle Database Vault that regulates user privileges and Oracle Label Security.
+
+**Scalability**: It provides features like RAC (Real Application Cluster) and Portability, which makes an Oracle database scalable based on usage. In a clustered environment, it includes capabilities such as rolling instance migrations, performing upgrades, maintaining application continuity, quality of service management, etc.
+
+**Performance**: Oracle provides performance optimization tools such as Oracle Advanced Compression, Oracle Database In-Memory, Oracle Real Application Testing, and Oracle Times Ten Application-Tier Database Cache. Their main objective is to improve system performance to the highest possible level.
+
+**Analytics**: Oracle has the following solutions in the field of analytics:
+
+   `OLAP (Oracle Analytic Processing)`: It is an implementation of Oracle for doing complicated analytical calculations on business data.
+
+   `Oracle Advanced Analytics`: It is a technical combination of Oracle R Enterprise and Oracle Data Mining that assists customers in determining predictive business models through data and text mining, as well as statistical data computation.
+
+**Management**: Oracle Multitenant is a database management tool that combines a single container database with many pluggable databases in a consolidated design.
+
+## Benefits of Oracle Database
+
+The following are the main advantages of an Oracle database:
+
+**Performance**: Oracle has procedures and principles that help us to get high levels of database performance. We can increase query execution time and operations with the use of performance optimization techniques in its database. This technique helps to retrieve and alter data faster.
+
+
+**Portability**: The Oracle database can be ported on all different platforms than any of its competitors. We can use this database on around 20 networking protocols as well as over 100 hardware platforms. This database makes it simple to write an Oracle application by making changes to the OS and hardware in a secure manner.
+
+**Backup and Recovery**: It is always better to take a proper backup of your entire Oracle online backup and recovery. The Oracle database makes it easy to accomplish recovery quickly by using the. RMAN (Recovery Manager) functionality. It can recover or restore database files during downtime or outages. It can be used for online backups, archived backups, and continuous archiving. We can also use SQL* PLUS for recovery, which is known as user-managed recovery.
+
+**PL/SQL**: One of the greatest benefits of using the Oracle database is to support PL/SQL extension for procedural programming.
+
+**Multiple Database**: Oracle database allows several database instances management on a single server. It provides an instance caging approach for managing CPU allocations on a server hosting database instances. Database resource management and instance caging can work together to manage services across multiple instances.
+
+**Flashback Technology**: This advantage comes with the recent Oracle version. It allows us to recover those data that are incorrectly deleted or lost by human errors like accidental deletion of valuable data, deleting the wrong data, or dropping the table.
+
+## Disadvantages of Oracle Database
+
+The following are the disadvantages of the Oracle database:
+
+**Complexity**: Oracle is not recommended to use when the users are not technically savvy and have limited technical skills required to deal with the Oracle Database. It is also not advised to use if the company is looking for a database with limited functionality and easy-to-use.
+
+**Cost**: The price of Oracle products is very high in comparison to other databases. Therefore users are more likely to choose other less expensive options such as MS SQL Server, MySQL, etc.
+
+**Difficult to manage**: Oracle databases are often much more complex and difficult in terms of the management of certain activities.
+
 > # Why Oracle Database?
 * Security:- Oracle is a very secure database. It has both its own security things and its design also enables you to create really secure codes.
 
@@ -40,3 +155,42 @@ There are a lot of reasons that Oracle is really good for performance.
 * Scalability:- You can have a great amount of data in your tables without any problems. Because, nowadays, we have a huge amount of data, and storing them in one source is sometimes a huge problem for the databases. But Oracle has great options for that. So you can scale your data without any problems.
 
 * Powerful Coding:- Oracle SQL and PL/SQL have so many features that the other databases are far away from that abilities. With these languages, You can create faster, stronger, and much capable codes.
+
+* My Oracle Support:- this is a really important thing, especially for the companies. Because, while the data in your database grows with all the complexity of your business, sometimes you may stuck somewhere and cannot solve that problem. At that time, you can easily reach the official Oracle employees and solve your problems together. I know that this is really useful because no one can know the database more than its developers. And you can reach them individually. That is great. Besides, you can get support for each product of Oracle. However, I have to say that you need to pay for this. You don’t have to get that support if you believe that you can solve your problems alone. But there will be some times that you will extremely need that support. That is a great ease.
+
+> # Advantages
+* Oracle is pretty stable on deadlocks.
+* Oracle can run on multiple Operating Systems. Or Oracle supports more than 20 programming languages.
+
+> ## Cons
+* You must know how to deal with that database:- Because it enables you to do so many things, you may have some unintentional results if you do something without knowing. Like using a plane instead of a car, you need to know what you are doing. Otherwise, the consequences may not be good. You don’t lose the data of course, because Oracle guarantees you did not lose your data, but you may need more hardware, you may have memory issues, etc. But this is not about the database. This is about what you did since you did something wrong.
+
+* It is not free:- And sometimes more expensive than many others. But, according to your needs, you can decrease that cost. Actually, decreasing the cost is not your job. Your managers and DBAs do that. But, it is free for personal use. If you want to use that database at home, you don’t pay for it. But if you will use that in your company, I mean for commercial use, you need to pay for this. So, if you want to choose a database, you will need to make your choice against the price and capabilities. But if we think about the capabilities and performance, Oracle is the best for now.
+
+* According to "www.siftery.com":- Facebook, IBM, LinkedIn, PayPal, JP Morgan, Intel, Amazon, etc are using Oracle Database.
+
+> # Table
+
+* Basic units of data storage in an Oracle database. Here, data is stored in rows and columns. You define a table with a table name and a set of columns. 
+
+* Tables are the basic unit of data storage in an Oracle database. They hold all user-accessible data. Each table has columns and rows. In an employees table, for example, there can be columns called last_name and employee_id. Each row in the table would contain a value for the employee name and number.
+
+* Tables are database objects that contain all the data in a database. In tables, data is logically organized in a row-and-column format similar to a spreadsheet. Each row represents a unique record, and each column represents a field in the record.
+
+> # RDBMS
+**Relational Database Management System**
+* A relational database is a type of database that stores and provides access to data points that are related to one another. Relational [databases](https://www.oracle.com/in/database/what-is-database/) are based on the relational model, an intuitive, straightforward way of representing data in tables. In a relational database, each row in the table is a record with a unique ID called the key. The columns of the table hold attributes of the data, and each record usually has a value for each attribute, making it easy to establish relationships among data points.
+
+**A relational database example**
+
+* Here’s a simple example of two tables a small business might use to process orders for its products. The first table is a customer info table, so each record includes a customer’s name, address, shipping and billing information, phone number, and other contact information. Each bit of information (each attribute) is in its own column, and the database assigns a unique ID (a key) to each row. In the second table—a customer order table—each record includes the ID of the customer that placed the order, the product ordered, the quantity, the selected size and color, and so on—but not the customer’s name or contact information.
+
+* These two tables have only one thing in common: the ID column (the key). But because of that common column, the relational database can create a relationship between the two tables. Then, when the company’s order processing application submits an order to the database, the database can go to the customer order table, pull the correct information about the product order, and use the customer ID from that table to look up the customer’s billing and shipping information in the customer info table. The warehouse can then pull the correct product, the customer can receive timely delivery of the order, and the company can get paid.
+
+## Benefits of relational database management system
+
+The simple yet powerful relational model is used by organizations of all types and sizes for a broad variety of information needs. Relational databases are used to track inventories, process ecommerce transactions, manage huge amounts of mission-critical customer information, and much more. A relational database can be considered for any information need in which data points relate to each other and must be managed in a secure, rules-based, consistent way.
+
+Relational databases have been around since the 1970s. Today, the advantages of the relational model continue to make it the most widely accepted model for databases.
+
+
