@@ -146,7 +146,7 @@ The following are the disadvantages of the Oracle database:
 
 **Difficult to manage**: Oracle databases are often much more complex and difficult in terms of the management of certain activities.
 
-> # Why Oracle Database?
+> ## Why Oracle Database?
 * Security:- Oracle is a very secure database. It has both its own security things and its design also enables you to create really secure codes.
 
 * Performance:- Especially, if you work with a large amount of data, you will most probably have performance issues with the other databases. But Oracle handles that with its optimizer, tuning options, and the hardware they offer to us that works perfectly fast with the database.
@@ -158,7 +158,7 @@ There are a lot of reasons that Oracle is really good for performance.
 
 * My Oracle Support:- this is a really important thing, especially for the companies. Because, while the data in your database grows with all the complexity of your business, sometimes you may stuck somewhere and cannot solve that problem. At that time, you can easily reach the official Oracle employees and solve your problems together. I know that this is really useful because no one can know the database more than its developers. And you can reach them individually. That is great. Besides, you can get support for each product of Oracle. However, I have to say that you need to pay for this. You don’t have to get that support if you believe that you can solve your problems alone. But there will be some times that you will extremely need that support. That is a great ease.
 
-> # Advantages
+> ## Advantages
 * Oracle is pretty stable on deadlocks.
 * Oracle can run on multiple Operating Systems. Or Oracle supports more than 20 programming languages.
 
