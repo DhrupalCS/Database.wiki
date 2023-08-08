@@ -189,8 +189,82 @@ There are a lot of reasons that Oracle is really good for performance.
 
 ## Benefits of relational database management system
 
-The simple yet powerful relational model is used by organizations of all types and sizes for a broad variety of information needs. Relational databases are used to track inventories, process ecommerce transactions, manage huge amounts of mission-critical customer information, and much more. A relational database can be considered for any information need in which data points relate to each other and must be managed in a secure, rules-based, consistent way.
+The simple yet powerful relational model is used by organizations of all types and sizes for a broad variety of information needs. Relational databases are used to track inventories, process e-commerce transactions, manage huge amounts of mission-critical customer information, and much more. A relational database can be considered for any information need in which data points relate to each other and must be managed in a secure, rules-based, consistent way.
 
 Relational databases have been around since the 1970s. Today, the advantages of the relational model continue to make it the most widely accepted model for databases.
 
+## Advantages of RDBMS
+* Accurate:- Since data is stored just once, it eliminates the data deduplication. If not, the same data would be in so many places, and in time, they would be different than the others since you may forget to change them all. So in relational databases, data will be accurate since it is stored in only one place. 
 
+* Flexible:- If you don’t use a relational database design, it would be so hard to get data from different tables. But with relational databases, you can easily do that. Besides, you can easily run complex queries within relational databases.
+
+* Collaborative:- Multiple users can access the same database. This is true for all systems.
+
+* Trusted:- Relational database models are being used for so long time. So they are mature and well-understood. So we can trust their reliabilities. 
+
+* Secure:- The data in tables can be limited to allow access by only particular users. So you can easily secure your tables against any change or any users.
+
+## ACID properties and RDBMS
+
+Four crucial properties define relational database transactions: atomicity, consistency, isolation, and durability—typically referred to as ACID.
+
+1. **Atomicity** defines all the elements that make up a complete database transaction.
+2. **Consistency** defines the rules for maintaining data points in a correct state after a transaction.
+3. **Isolation** keeps the effect of a transaction invisible to others until it is committed, to avoid confusion.
+4. **Durability** ensures that data changes become permanent once the transaction is committed.
+# Entity Relationship Logic
+
+## What is an Entity?
+= The smallest unit that can contain a meaningful set of data is called as "entity". So our rows, columns, and even tables are entities. We can think of entities as the objects of databases. But in this lecture, we will basically think of entities as tables. And entities have some attributes. So we can think of the data in the tables as the attributes.
+
+## What is the Relationship?
+= Since we divide the tables into small pieces of tables that have the related data and since we want to retrieve data from multiple tables in one step, we need to relate these tables with each other. To do that We simply create logical relationships between these tables, or we now call them as entities.
+
+Basically, we have the tables, which can be thought of as entities, and some columns have some keys or IDs to establish a connection, or called relations with some other tables. With these relations, we can easily get different data in one result by connecting these tables to each other while retrieving the data.
+
+# Pluggable Database
+
+* Starting from the Oracle database version 12c, Oracle has introduced the 'Pluggable Database' feature. So in the new versions, there is one big database, which is called container database, you can think that the root database, and inside of the container database, there are pluggable databases.
+
+* There must be at least one pluggable database inside the container database. And each pluggable database has the full attributes of a regular database. I mean, it has its own users, objects, tables, applications, etc. but the container database is not like the pluggable databases. It doesn't have any objects.
+
+**So why Oracle changed its database architecture to the pluggable database?**
+= Most basically, in the previously released databases, I mean in 11g and earlier versions, each database should be installed on a separate server. But in companies, there are very small databases used for only some specific jobs. So there is no reason to dedicate another server for such a small database. Besides, each server is a lot of work for the DBAs.
+
+* So, to make that easier, Oracle updated its architecture, and starting from release 12c, now, there are pluggable databases in one container database.
+
+* So in this way, there can be many databases, I mean, pluggable databases for some specific tasks, in one big container database. In this way, the cost for the servers and the work for the DBAs also decrease.
+
+# Database Objects
+
+Oracle database has many objects in it, and these objects can be categorized under two subjects: Schema objects and Non-schema objects.
+
+## Schema Objects:- 
+
+*  A schema is a collection of logical structures of data or objects. And the schema objects are the logical structures created by users. A database user has only one schema with the same name as its user name.
+
+* Let's think about the HR schema for example. The user HR has a schema with the same name which is HR again. Every user has a schema with the same name and there are many schema objects created by the users, and I will mention the schema objects that you need to know throughout the course.
+
+* **Tables**:- A table is the base unit of the database to store data, formatted with columns and rows.
+
+* **Views**:- A view is a virtual table that provides access to a subset of columns or some restricted rows from one or more tables.
+
+ - Views are just SQL scripts with a name like a table and when you query from a view, the view executes that query and retrieves the data returning from that query. So views act like a real table but do not physically use any space for the returning data.
+
+* **Benefits of Views**
+
+Let's think that you have a query to generate the high salaries of each department, and you use that query so often in your work. It can be used individually, or you may need to use this view with other tables in your queries. If you create a view with this statement and name it "high_salaries" for example, now you can query from the high salaries view like a table. For example, select * from high_salaries. Just like a simple table. But this does not physically take any space in the database, because there is no data in it. This is just a stored SQL query.
+
+* **Constraints**:- Constraints are the rules for preventing or restricting invalid data entry into the tables.
+
+* Let's think that you have a column named "salary" on our table and you do not want any salaries greater than $50,000 in your table. And to do that, you can create a check constraint and prevent invalid data entry and provide data integrity by using such constraints. Or, if you want your column to have unique values, you can create a unique constraint for example. Constraints are really important.
+
+* **Index**:- Indexes are used for improving the speed of data retrieval from tables. 
+
+* You can think of indexes just like indexes in the "books". In books, indexes show page numbers of the related topic and by checking the indexes, you open the related page directly without checking all the pages one by one.
+
+* Technically, an index knows the physical addresses of data in disks and goes to these blocks directly and this improves the retrieval of data very much in so many cases. The best part of indexes is they work automatically, so you don’t need to run them manually. Actually, you cannot run an index manually.
+
+* **Sequence**:- Sequences are the database objects which generate unique integers.
+
+* Generally used for primary key values, I mean, unique values for a row. And the main difference between the sequences from other databases is they can be used by multiple users or multiple tables basically.
