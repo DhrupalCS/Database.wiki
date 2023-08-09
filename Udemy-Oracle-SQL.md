@@ -268,3 +268,52 @@ Let's think that you have a query to generate the high salaries of each departme
 * **Sequence**:- Sequences are the database objects which generate unique integers.
 
 * Generally used for primary key values, I mean, unique values for a row. And the main difference between the sequences from other databases is they can be used by multiple users or multiple tables basically.
+
+* **Synonym**:-  A synonym is an alternative name or an alias for the database objects.
+
+* It basically references original objects. By using synonyms, you can query other users' objects without writing their schema names.
+
+* Let's say that the user John has created a table named employees. If you want to reach the employees' table from John's schema, you need to write "john.employees". If John creates a public synonym named employees, you don't need to write his schema name before the table name anymore. You can easily call the synonym name instead of the actual table name and there is no need to write his schema name anymore. So synonyms are references to the original objects.
+
+* **Materialized View**:-  A materialized view is a logic beyond normal views. A materialized view has a real table filled by an SQL query, unlike the views. The real table is truncated and refilled with a specified time-frequency.
+
+* A materialized view is also a view, but there is a table with the same name and the table has real data in it. This is the main difference between the materialized views and the normal views.
+
+* **Beneift of materialized views**
+
+* Let's think that you have a view. And when you query from this view, assume that it returns the data in a very long time, because there might be a very costly SQL code in it like joining a lot of tables, making lots of sort operations, etc. So the response time for that query is very long. If you create a materialized view for this query, the database will fill its table with the query result, and when you query from the materialized view by its name, it will return the data from its table instead of running the query again and this will increase the performance so much in most cases.
+
+* **Functions & Procedures**:- Functions return some value, but procedures return nothing.
+
+* Actually, these are PL/SQL subjects. But these are also database objects. And I want to mention a little bit about them here because sometimes you will use some pre-built functions and procedures in your queries in this course. But first, I want to talk about what PL/SQL is for the ones who don’t know it yet. 
+
+* PL/SQL is a procedural programming language that extends SQL capabilities. That means PL/SQL is SQL + Procedural Programming in Oracle database. 
+* By using PL/SQL you can have variables, and control structures, which means structure, loops, triggers, I/O operations, and many others that you might be familiar with from another programming language like Java, .NET, etc. 
+* If you know SQL and PL/SQL, you can perform a lot better operations on the Oracle Database and it might be very useful for your career. If you consider learning PL/SQL besides SQL, you can check my "The Complete PL/SQL Bootcamp" course. It explains all the PL/SQL subjects in detail.
+
+* So, in PL/SQL programming, we create functions and procedures for using some compiled code again and again without writing its code each time. 
+* Imagine that you have a salary calculation code and it is very large and complicated. And you need to call this code a lot of times in your query, or in the other queries. In such cases, instead of writing this code over and over again, you can create a function or a procedure for that and call it wherever you need by just writing its name. 
+* Besides, you can use SQL and PL/SQL code together in functions and procedures. The main difference between procedures and functions is, a function returns a value, but a procedure does not normally.
+
+* **Triggers**:- Triggers are compiled PL/SQL program units stored in the database and executed with a specific event like an insert, update, delete, or create, etc.
+
+* Triggers are used for performing other operations "BEFORE", "ON" or "AFTER" the main operation. Triggers are very important for business in real work, so I highly recommend you learn triggers as well.
+
+* **Packages**:- Packages are the schema objects that are compiled and stored in the database and consist of logically grouped SQL and PL&SQL codes, variables, cursors, etc. in it to perform one or more than one operation by using its functions or procedures.
+
+* Packages have functions and procedures and you use these functions or procedures to perform certain operations.
+
+* **What is the difference of packages?**
+= Packages can include many functions and procedures together and you can call and use any of them  by writing "package_name.function_name" or "package_name.procedure_name".
+
+* **Database Links**
+* The database links are the connections between two physical database servers.
+
+* If you use more than one database in the same network, you can reach other database objects by using the database links because normally, you cannot access the objects of the other databases. But you can do that using the database links.
+
+* Basically, these are the most important database objects that you will mostly need to use in your business. Well, there are several other types of objects which are also stored in the database but are not placed in a schema.
+
+## Non-schema
+* Well, there are several other types of objects which are also stored in the database but are not placed in a schema. These objects are categorized under non-schema objects.
+
+* There are a lot of non-schema objects like directories, parameter files, roles, tablespaces, users, etc. The common feature of all these objects is they are not placed under a schema. And these are the topics that belong to the database administration except for roles.
