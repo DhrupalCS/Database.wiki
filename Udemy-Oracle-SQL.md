@@ -16,6 +16,16 @@ They might be different in different databases, but you can think of them as the
 
 * **What is DBMS?**
 = Database management systems are the collections of programs that enabled users to access the database, manipulate the data and retrieve the data to the users.
+* DBMS translates SQL queries sent by the user or by other software programs.
+* DBMS manages access to the data by users.
+* DBMS can stop functioning if it starts using too much memory.
+* DBMS manages transactions.
+**DBMS is responsible for**
+* Communicating with the operating system.
+* Translating SQL queries sent by the user.
+* Transaction management.
+* User access
+* Organization of the data in the database.
 
 > # Types of Databases
 
@@ -180,6 +190,7 @@ There are a lot of reasons that Oracle is really good for performance.
 > # RDBMS
 **Relational Database Management System**
 * A relational database is a type of database that stores and provides access to data points that are related to one another. Relational [databases](https://www.oracle.com/in/database/what-is-database/) are based on the relational model, an intuitive, straightforward way of representing data in tables. In a relational database, each row in the table is a record with a unique ID called the key. The columns of the table hold attributes of the data, and each record usually has a value for each attribute, making it easy to establish relationships among data points.
+* `A relational database consists of a collection of Tables. Fields are the column of the relation or tables. Records are each row in relation. Keys are the constraints in a relation.`
 
 **A relational database example**
 
@@ -216,6 +227,8 @@ Four crucial properties define relational database transactions: atomicity, cons
 
 ## What is an Entity?
 = The smallest unit that can contain a meaningful set of data is called as "entity". So our rows, columns, and even tables are entities. We can think of entities as the objects of databases. But in this lecture, we will basically think of entities as tables. And entities have some attributes. So we can think of the data in the tables as the attributes.
+
+* An entity is a “thing” or “object” in the real world that is distinguishable from all other objects. For example, each "person" in a university is an entity.
 
 ## What is the Relationship?
 = Since we divide the tables into small pieces of tables that have the related data and since we want to retrieve data from multiple tables in one step, we need to relate these tables with each other. To do that We simply create logical relationships between these tables, or we now call them as entities.
@@ -304,7 +317,7 @@ Let's think that you have a query to generate the high salaries of each departme
 * Packages have functions and procedures and you use these functions or procedures to perform certain operations.
 
 * **What is the difference of packages?**
-= Packages can include many functions and procedures together and you can call and use any of them  by writing "package_name.function_name" or "package_name.procedure_name".
+= Packages can include many functions and procedures together and you can call and use any of them by writing "package_name.function_name" or "package_name.procedure_name".
 
 * **Database Links**
 * The database links are the connections between two physical database servers.
@@ -317,3 +330,93 @@ Let's think that you have a query to generate the high salaries of each departme
 * Well, there are several other types of objects which are also stored in the database but are not placed in a schema. These objects are categorized under non-schema objects.
 
 * There are a lot of non-schema objects like directories, parameter files, roles, tablespaces, users, etc. The common feature of all these objects is they are not placed under a schema. And these are the topics that belong to the database administration except for roles.
+
+# The sample (HR) Schema used in this course
+
+### Schema
+* Schemas are the collections of objects for each user in the Oracle database.
+
+* All the objects of a single user are collected under a logical set, schema.
+
+* Every user has objects under their schemas and a user does not have anything more than their schema has.
+
+* Besides, a user can have only one schema. So we simply call schemas as users.
+
+### HR Schema
+
+* HR, which is the abbreviation of Human Resources, is the schema that we will do our practices on, is also a user and a schema in our database which is created before by Oracle.
+
+* This schema is the most well-known and most commonly used test schema in Oracle Database training. Because this one is prepared with lots of data, just like how the companies do. Like the other schemas, this schema has some objects like tables, views, triggers, constraints, etc that we are going to use most of them in our lessons.
+
+* Of course, we will see almost all the objects in this schema in our course, but for now, the most important objects of it are the **tables**.
+
+### Now let's look at the tables in HR Schema and the relations between them.
+
+![HR-Schema-Relationship](https://github.com/DhrupalCS/Database/assets/138115821/af27a325-9eea-4f53-b97a-6bdf4b4dcb19)
+
+* This kind of schema design is called as "entity-relationship" diagram. Shortly abbreviated as ER diagram.
+
+* This diagram shows the tables and the relationships between them.
+
+* Alright. We can say that Relational Database Management Systems(RDBMS) are formed of tables like these. 
+
+* These tables are stored as tabular forms like Excel spreadsheets.
+
+* These capital texts are the names of the tables.
+
+* Tables are formed of columns and these lowercase names are the names of the columns of the tables.
+
+* Since this schema is human resources schema, all the tables in them are related to the employees. So the base table is employees. This table has the base information about the employees.
+
+# SQL
+
+* S'tructured 'Q'uery 'L'anguage.
+
+* Some people call it a sequel, too.
+
+* SQL is a language used to interact with the database.
+
+* `SQL stands for Structured Query Language. SQL is used to communicate with a database. According to ANSI (American National Standards Institute), it is the standard language for relational database management systems. SQL statements are used to perform tasks such as update data on a database or retrieve data from a database. Some common relational database management systems that use SQL are Oracle, Sybase, Microsoft SQL Server, Access, Ingres, etc`.
+
+* Basically, it is a set of commands that we send to the database and database makes some operations based on that SQL code. So we write some codes, code means structured texts, and send that code to the database with some tools, then based on your code, the database makes some changes to some data or creates or deletes some objects like tables, users, etc, or grants or revokes some privileges, or bring you back some data etc.
+
+* Anything you need to do with the database is done with some SQL commands. So we can simply say that SQL is a language that we command to the databases and make some business.
+
+* You can solve pretty complex problems including a huge amount of data using simple SQL commands. So SQL is a really powerful language for data processing.
+
+* It is really easy and funny to learn. But it is really powerful for data manipulation.
+
+### Where do we use SQL?
+
+* We use SQL in so many places like Business Intelligence, Data Science, Database Administration, and Web Development.
+
+* Basically, for any of the jobs that you work with data, you will most probably use SQL.
+
+### Can I use that SQL on other platforms?
+
+* Yes, Some of you may think about, if you can use the SQL that you learned in this course on other platforms like MYSQL, MSSQL, Postgres etc? Let me explain to you like that. Once so many databases started being created, they needed to make a standard.
+
+* So they created a standard for SQL and called them as "ANSI SQL" Standards.
+
+* Of course, each vendor can have some specific codes, but each database must execute any ANSI standard SQL. So when you learn how to code with SQL in this course, you can simply apply that standard SQL in other platforms. Besides these standard SQL codes, you will learn so many Oracle-specific codes that will step you ahead.
+
+### How do we run an SQL Query?
+
+* There are some tools to interact with the database like SQLPlus, SQL Developer, Toad, etc. We will mostly use SQL Developer, because it is created by Oracle itself, and it is really easy to use, capable, and free.
+
+* But sometimes we will use sqlplus, too. Because it will also be installed by default and sometimes we may need that.
+
+### How do we run an SQL Query?
+
+* We simply type the SQL text into these tools and execute it within them.
+
+* These tools send that command to the database and if your code is syntactically correct, the database will execute your command and perform some business.
+
+* If your query wants to get some data, the database handles that data to the tool, and that tool will show us the data.
+
+* To sum up, I can say that, SQL is a structured text that we send to the database and make some operations on data.
+
+
+
+
+
