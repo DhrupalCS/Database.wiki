@@ -416,7 +416,29 @@ Let's think that you have a query to generate the high salaries of each departme
 
 * To sum up, I can say that, SQL is a structured text that we send to the database and make some operations on data.
 
+# Installation
 
+1. Install the latest Oracle Database from Oracle's official Website(Enterprise edition).
+2. Remember to note down the Pluggable database name while installing.
+3. For eg. Pluggable database name = XEPDB1.
+4. After Installing you need to unlock HR Schema.
+* Code: - 
+```
+sqlplus / as sysdba;
+alter session set container=XEPDB1;
+alter pluggable database open;
+alter pluggable database XEPDB1 save state;
+alter user hr identified by hr account unlock;
+```
+* Run all lines 1 by 1 in cmd.
+* Last line won't work first so before that line Install Oracle SQL Developer from Oracle's official Website.
 
+* Open SQL Developer, Add a new connection. Name of a database, Username = sys, Password = Dhrupal@2418, Role - Sysdba, Click Service name radio button and write the pluggable database name - XEPDB1. And then Test & check if it is a success.
 
-
+* After success, go to cmd and 
+```
+SQL> show con_name
+SQL> connect / as sysdba
+SQL> alter user sys identified by Test
+```
+run 1 by one and it will work.
