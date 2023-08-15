@@ -402,7 +402,7 @@ Let's think that you have a query to generate the high salaries of each departme
 
 ### How do we run an SQL Query?
 
-* There are some tools to interact with the database like SQLPlus, SQL Developer, Toad, etc. We will mostly use SQL Developer, because it is created by Oracle itself, and it is really easy to use, capable, and free.
+* There are some tools to interact with the database like SQLPlus, SQL Developer, Toad, etc. We will mostly use SQL Developer, because Oracle itself creates it, and it is really easy to use, capable, and free.
 
 * But sometimes we will use sqlplus, too. Because it will also be installed by default and sometimes we may need that.
 
@@ -442,3 +442,28 @@ SQL> connect / as sysdba
 SQL> alter user sys identified by Test
 ```
 run 1 by one and it will work.
+
+# SQL Statements
+* The structured query language `allows` us to perform certain operations on the database. And we do these operations by performing basically these SQL statements. And these statements can be categorized into 4 types by their functionalities.
+
+1. **DML**- Data Manipulation Language - These commands are used to retrieve or manipulate data in our tables.
+* **Select**- The SELECT is used to retrieve data from a table.
+* **Insert**- The INSERT command is used to insert data into tables.
+* **Update**- The UPDATE statement is used to modify the existing data within a table.
+* **DELETE**- The DELETE deletes rows from a table.
+* **MERGE**- The MERGE is a bit complicated in structure. It can perform inserts, updates, and deletes in one query.
+
+2. **DDL**- Data Definition Language -  They are used to create, modify and drop any of the database objects.
+* **CREATE**- It is used to create a new table or other database objects like indexes, views, functions, procedures, triggers, etc.
+* **ALTER**- The ALTER command is used to modify the existing database objects. With the alter command, you change the structure of the database objects in many ways, after you create them. 
+* **Drop**- The DROP is used to remove the objects from the database. If the object is removed, the data inside that object is also removed.
+* **RENAME**- The RENAME command is used to rename the database objects. You can change the name of the database objects with the RENAME command.
+* **TRUNCATE**- This removes all records from a table in one step.
+
+* If you noticed, we have DELETE, DROP, and TRUNCATE commands to remove the data from the database.
+
+3. **DCL**- Data Control Language - DCL statements are used to control privileges on the database. Whether you can access a database object, create a connection, etc. Oracle database has so many privileges. And if you don’t have any privilege, you cannot do anything. So you give or remove the privileges using these commands. 
+* So DCL includes two commands which are GRANT and REVOKE, that mainly deal with the privileges, permissions, and other controls on the database system.
+* **GRANT**- GRANT is used to give a user the privilege to access any database objects or create sessions, etc.
+* **REVOKE**- The REVOKE command withdraws the user’s access privileges given by using the GRANT command.
+The REVOKE command withdraws user’s access privileges given by using the GRANT command
