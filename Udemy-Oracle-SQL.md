@@ -476,81 +476,203 @@ run 1 by one and it will work.
 # Datatypes
 
 ![Screenshot (13)](https://github.com/DhrupalCS/Database/assets/138115821/9588095b-b7ab-480d-88b2-1aeeb9841256)
-* A data type is a classification of a particular type of information or data. Each value manipulated by Oracle has a data type. The data type of a value associates a fixed set of properties with the value. These properties cause Oracle to treat values of one data type differently from values of another.
 
 * We can store data in tables within the columns and these columns can store different types of data. Actually, one column cannot store more than one type of data. I mean, we specify certain data types for each column while creating a table and a specific column can store only its specified type of data.
 
+* **VARCHAR2**- Means variable-length character data. You can think of that as a data type storing strings.
+* Let me explain the variable length with an example.
+**-->** For example, if we create a column with a size of 100 characters, and if we add data in it with a length of 10 characters, this will use just 10 characters length space in the database. Not 100. Because of that, it is called variable-length character data.
+
+* So you should use the VARCHAR2 data type when you don't know the exact length of stored strings. Or if it varies from row to row.
+
+* So why do we specify the size then? **-->** It is because we need to specify the maximum length for that column. In this way, you can prevent adding bigger data into that column. It is for specifying an upper limit for the length of the data to be inserted. 
+
+* What if we need to insert bigger data? **-->** In this case, you can modify that column and increase the size, or you can use another data type for that column. You will see the other types that you can use, soon.
+
+* **CHAR**- CHAR is similar to VARCHAR2, but with a difference. It is fixed-length character data, which means, if we create with a size of 100 characters, even if the value of our column has 10 characters, it will use 100 bytes of disk space in our database. So you can use CHAR when dealing with fixed-length strings.
+
+* For example, when you create a column to store social security numbers, you can use the CHAR data type since you will know in advance the exact length of the string you will be storing.
+
+* **NUMBER**- Numbers are variable-length numeric data, which stores numbers in it. So, let's continue with the NUMBER data type. Numbers are variable-length numeric data, which stores numbers in it.
+
+* We can store decimal numbers by writing their specifications here. P -> means 'precision, and S->means, 's'cale.
+* This data type can store fixed or floating point numbers up to 38 digits of precision.
+
+* **DATE**- As the name implies, this data type stores date and time values.
+
+* **LONG**- This data type is a variable-length character data type just like the VARCHAR2. But, this data type has a high capacity and it can store up to 2 gigabytes of data in it.
+
+* This datatype is used for backward compatibility. But, using a LONG data type is not recommended by Oracle anymore. Instead, the CLOB or BLOB data types should be preferred. RAW and LONG RAW types store raw-binary data in a column. This is also not recommended. Instead, you should use the other data types which are BLOB or BFILE.
+
+* **BLOB**- BLOB and CLOB data types are the sub-data types of LOB data type which stands for Large Objects.
+
+* The BLOB data type is mainly used to store and manipulate large blocks of unstructured data like images, videos, sound, and, any other multimedia files, etc. It can store up to 128 TB depending on your database block size.
+
+* Oracle prefers using BLOB or CBLOB data types instead of the LONG data type as it is more flexible than the LONG data type.
+
+* **CLOB**- CLOB is used to store large blocks of character data in the database. It is the same as the LONG data type. But, it has a higher capacity compared to the LONG data type. And it has a better algorithm which makes it much faster than the LONG data type in usage.
+
+* **BFILE**- The BFILE is also known as External Large Objects. It stores binary data in it, but in an external file in your operating system. Your BFILE column stores a pointer to the actual file in the operating system. And the size of a BFILE is limited by your operating system.
+
+* For example - With BFILE, you can store your pictures or other files. By the way, it is important to know that the BFILE data type is read-only, so you can't modify them.
+
+* **ROWID**- It is a base-64 number and represents the physical unique address of a row in a table. You can think that a record in a table is a row and each row must have a unique ID in the system and this ID is called ROWID.
+
+* The ROWID will remain the same until the record is deleted.
+
+* ROWID data type is stored in hexadecimal format. Therefore the hexadecimal string represents the unique address of a row in its table.
+
+***
+
+>**_Outside Course_**
+
+* A data type is a classification of a particular type of information or data. Each value manipulated by Oracle has a data type. The data type of a value associates a fixed set of properties with the value. These properties cause Oracle to treat the values of one data type differently from the values of another.
 
 * The data types recognized by Oracle are:
 
-* **ANSI-supported data types**
+* **_ANSI-supported data types_**
 
-```{ CHARACTER [VARYING] (size)
+```
+{ CHARACTER [VARYING] (size)
 | { CHAR | NCHAR } VARYING (size)
 | VARCHAR (size)
 | NATIONAL { CHARACTER | CHAR }
-     [VARYING] (size)
+[VARYING] (size)
 | { NUMERIC | DECIMAL | DEC }
-     [ (precision [, scale ]) ]
+[ (precision [, scale ]) ]
 | { INTEGER | INT | SMALLINT }
 | FLOAT [ (size) ]
 | DOUBLE PRECISION
 | REAL
-}```
+}
+```
 
-* **Oracle built-in data types**
+* **_Oracle built-in data types_**
 
-```{ character_datatypes
+```
+{ character_datatypes
 | number_datatypes
 | long_and_raw_datatypes
 | datetime_datatypes
 | large_object_datatypes
 | rowid_datatypes
-}```
+}
+```
 
 * This section describes the kinds of Oracle built-in data types.
 * **character_datatypes** 
-```{ CHAR [ (size [ BYTE | CHAR ]) ]
+```
+{ CHAR [ (size [ BYTE | CHAR ]) ]
 | VARCHAR2 (size [ BYTE | CHAR ])
 | NCHAR [ (size) ]
 | NVARCHAR2 (size)
-}```
+}
+```
 
 * **datetime_datatypes**
-```{ DATE
+```
+{ DATE
 | TIMESTAMP [ (fractional_seconds_precision) ]
      [ WITH [ LOCAL ] TIME ZONE ]
 | INTERVAL YEAR [ (year_precision) ] TO MONTH
 | INTERVAL DAY [ (day_precision) ] TO SECOND
      [ (fractional_seconds_precision) ]
-}```
+}
+```
 
 * **large_object_datatypes**
-```{ BLOB | CLOB | NCLOB | BFILE }```
+```
+{ BLOB | CLOB | NCLOB | BFILE }
+```
 
 * **long_and_raw_datatypes**
-```{ LONG | LONG RAW | RAW (size) }```
+```
+{ LONG | LONG RAW | RAW (size) }
+```
 
 * **number_datatypes**
-```{ NUMBER [ (precision [, scale ]) ]
+```
+{ NUMBER [ (precision [, scale ]) ]
 | FLOAT [ (precision) ]
 | BINARY_FLOAT
 | BINARY_DOUBLE
-}```
+}
+```
 
 * **rowid_datatypes**
-```{ ROWID | UROWID [ (size) ] }```
+```
+{ ROWID | UROWID [ (size) ] }
+```
 
 * The codes listed for the data types are used internally by Oracle Database. The data type code of a column or object attribute is returned by the `DUMP` function.
 
-* **Oracle-supplied data types**
+* **_Table 6-1 Built-in Data Type Summary_**
 
-```{ any_types
+![Screenshot (14)](https://github.com/DhrupalCS/Database/assets/138115821/93e26fe8-ce49-4df6-b642-e6e5fa77d240)
+
+![Screenshot (15)](https://github.com/DhrupalCS/Database/assets/138115821/013b6be5-9cb1-4393-a0c7-6275a467a1f0)
+
+![Screenshot (16)](https://github.com/DhrupalCS/Database/assets/138115821/8c9645aa-548d-46e0-8710-1d75cafa8b8d)
+
+
+* **_Oracle-supplied data types_**
+
+```
+{ any_types
 | XML_types
 | spatial_types
 | media_types
-}```
+}
+```
+* This section shows the syntax for the Oracle-supplied data types.
 
-* **User-defined data types**
+* **any_types**
+```
+{ SYS.AnyData | SYS.AnyType | SYS.AnyDataSet }
+```
+
+* **spatial_types**
+```
+{ SDO_Geometry | SDO_Topo_Geometry |SDO_GeoRaster }
+```
+
+* **XML_types**
+```
+{ XMLType | URIType }
+```
+
+* **Converting to Oracle Data Types**
+* SQL statements that create tables and clusters can also use ANSI data types and data types from the IBM products SQL/DS and DB2. Oracle recognizes the ANSI or IBM data type name that differs from the Oracle data type name, records it as the name of the data type of the column, and then stores the column data in an Oracle data type based on the conversions shown in the following table.
+
+![Screenshot (17)](https://github.com/DhrupalCS/Database/assets/138115821/bc34b85e-8664-4c0b-aa18-8f627e4e0182)
+
+* _**Notes**_
+
+1. The NUMERIC and DECIMAL data types can specify only fixed-point numbers. For those data types, the scale (s) defaults to 0.
+
+2. The FLOAT data type is a floating-point number with a binary precision b. The default precision for this data type is 126 binary, or 38 decimal.
+
+3. The DOUBLE PRECISION data type is a floating-point number with binary precision 126.
+
+4. The REAL data type is a floating-point number with a binary precision of 63, or 18 decimal.
+
+*  Do not define columns with the following SQL/DS and DB2 data types, because they have no corresponding Oracle data type:
+
+* GRAPHIC
+
+* LONG VARGRAPHIC
+
+* VARGRAPHIC
+
+* TIME
+
+* Note that data of type TIME can also be expressed as Oracle datetime data.
+
+* **_User-defined data types_**
 * User-defined data types use Oracle built-in data types and other user-defined data types to model the structure and behavior of data in applications.
+
+> **_Finish_**
+
+***
+
 
