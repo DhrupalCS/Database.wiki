@@ -466,4 +466,91 @@ run 1 by one and it will work.
 * So DCL includes two commands which are GRANT and REVOKE, that mainly deal with the privileges, permissions, and other controls on the database system.
 * **GRANT**- GRANT is used to give a user the privilege to access any database objects or create sessions, etc.
 * **REVOKE**- The REVOKE command withdraws the user’s access privileges given by using the GRANT command.
-The REVOKE command withdraws user’s access privileges given by using the GRANT command
+
+4. **TCL** - Transaction Control Statements - TCL commands allow us to control and manage transactions to maintain the integrity of the data in the database.
+* These commands are the COMMIT, ROLLBACK, and SAVEPOINT statements. You can think of these as saving or canceling the data manipulations. 
+* **COMMIT**- The COMMIT is used to make the changes permanent on the database.
+* **ROLLBACK**-  the ROLLBACK restores the database to the last committed state. Which basically means, taking the changes back.
+* **SAVEPOINT**- The SAVEPOINT is used to temporarily save a transaction so that you can roll back to that point whenever you need.
+
+# Datatypes
+
+![Screenshot (13)](https://github.com/DhrupalCS/Database/assets/138115821/9588095b-b7ab-480d-88b2-1aeeb9841256)
+* A data type is a classification of a particular type of information or data. Each value manipulated by Oracle has a data type. The data type of a value associates a fixed set of properties with the value. These properties cause Oracle to treat values of one data type differently from values of another.
+
+* We can store data in tables within the columns and these columns can store different types of data. Actually, one column cannot store more than one type of data. I mean, we specify certain data types for each column while creating a table and a specific column can store only its specified type of data.
+
+
+* The data types recognized by Oracle are:
+
+* **ANSI-supported data types**
+
+```{ CHARACTER [VARYING] (size)
+| { CHAR | NCHAR } VARYING (size)
+| VARCHAR (size)
+| NATIONAL { CHARACTER | CHAR }
+     [VARYING] (size)
+| { NUMERIC | DECIMAL | DEC }
+     [ (precision [, scale ]) ]
+| { INTEGER | INT | SMALLINT }
+| FLOAT [ (size) ]
+| DOUBLE PRECISION
+| REAL
+}```
+
+* **Oracle built-in data types**
+
+```{ character_datatypes
+| number_datatypes
+| long_and_raw_datatypes
+| datetime_datatypes
+| large_object_datatypes
+| rowid_datatypes
+}```
+
+* This section describes the kinds of Oracle built-in data types.
+* **character_datatypes** 
+```{ CHAR [ (size [ BYTE | CHAR ]) ]
+| VARCHAR2 (size [ BYTE | CHAR ])
+| NCHAR [ (size) ]
+| NVARCHAR2 (size)
+}```
+
+* **datetime_datatypes**
+```{ DATE
+| TIMESTAMP [ (fractional_seconds_precision) ]
+     [ WITH [ LOCAL ] TIME ZONE ]
+| INTERVAL YEAR [ (year_precision) ] TO MONTH
+| INTERVAL DAY [ (day_precision) ] TO SECOND
+     [ (fractional_seconds_precision) ]
+}```
+
+* **large_object_datatypes**
+```{ BLOB | CLOB | NCLOB | BFILE }```
+
+* **long_and_raw_datatypes**
+```{ LONG | LONG RAW | RAW (size) }```
+
+* **number_datatypes**
+```{ NUMBER [ (precision [, scale ]) ]
+| FLOAT [ (precision) ]
+| BINARY_FLOAT
+| BINARY_DOUBLE
+}```
+
+* **rowid_datatypes**
+```{ ROWID | UROWID [ (size) ] }```
+
+* The codes listed for the data types are used internally by Oracle Database. The data type code of a column or object attribute is returned by the `DUMP` function.
+
+* **Oracle-supplied data types**
+
+```{ any_types
+| XML_types
+| spatial_types
+| media_types
+}```
+
+* **User-defined data types**
+* User-defined data types use Oracle built-in data types and other user-defined data types to model the structure and behavior of data in applications.
+
