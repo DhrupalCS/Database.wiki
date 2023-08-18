@@ -187,6 +187,8 @@ There are a lot of reasons that Oracle is really good for performance.
 
 * Tables are database objects that contain all the data in a database. In tables, data is logically organized in a row-and-column format similar to a spreadsheet. Each row represents a unique record, and each column represents a field in the record.
 
+
+
 > # RDBMS
 **Relational Database Management System**
 * A relational database is a type of database that stores and provides access to data points that are related to one another. Relational [databases](https://www.oracle.com/in/database/what-is-database/) are based on the relational model, an intuitive, straightforward way of representing data in tables. In a relational database, each row in the table is a record with a unique ID called the key. The columns of the table hold attributes of the data, and each record usually has a value for each attribute, making it easy to establish relationships among data points.
@@ -675,4 +677,74 @@ run 1 by one and it will work.
 
 ***
 
+# What is a NULL Value
+
+* NULL means unknown or nonexistent.
+
+* In the database context, Null is a special marker used in the Structured Query Language to indicate that the data does not exist in the database.
+* NULL is a reserved word used to identify this marker.
+* So, what do I mean by that**?** Even though we generally call it a NULL value, actually, NULL is not a value. It is just a state indicating that an item's value is unknown or does not exist.
+
+* Some people may confuse about the NULL with a space, or 0, or an empty string, etc. But in fact, it is not 0 or a blank or an “empty string” So do not think of NULL values similar to 0 or blank values, etc. It is not the same. It does not behave like any of these values.
+
+* So let me show you how you will see the null values on the database. This is a sample representation of a table. You will see the table data as shown here usually.
+
+![Screenshot (18)](https://github.com/DhrupalCS/Database/assets/138115821/1994ed7f-fa97-459f-b126-5000e62cca53)
+
+* As can be seen from the output, there are some nulls in some cells of this table.
+* So, what do these NULLs mean here? If I talk about the commission percentage column, it means, these employees do not have commission percentage values. There are no data in these cells. And we call this nonexistence as NULL. But be careful, it is not zero. You can see zero values here as well. Because these columns have the data and they are zero.
+
+* So basically, if a field has no data in it, instead of saying "There is nothing in that field", we basically say, "There is a NULL value in that field".
+
+* By the way, do not confuse about that, the NULL texts within the parentheses in these cells here are not the values of these cells. These are just the representations of the null values for us to understand that there is no value here.
+
+* If I talk about the manager_id column, as you can see, all the rows except for Steven King have manager_id values. But this column doesn’t have to have a value. Because he is the CEO of this company, so there is no one above him hierarchically. And his manager_id value has no value. To represent this, we say, "That value is NULL".
+* And just to make it clearer, I changed some values here. For example, there is a space in the email column here. If it shows a space, be careful that it means, it is not a null value. There is a value that includes a space here.
+* However, it writes null here in the phone_number column. So there is not any data here. It is just null.
+* So, to make you understand better, I think you need to know the storage of the NULL values in the database. If the value is 0, it takes up some space in the database disks.
+* Similarly, the spaces and empty strings also take up some space in the disks.
+* However, null values do not use any space in the disks physically. Because of that, we can say it doesn't exist or it is unknown to the database.
+* Actually, the null values are really important because they work differently than the other values. And if you don’t know that, you may have some problems.
+* Just for a simple example, if you want to count the number of rows in a table, null values are not counted. Because the database thinks it is not a value. However, zeros, spaces, and empty strings are counted like the other values. So understanding that null actually doesn't exist is important.
+
+# DESCRIBE Command
+![Screenshot (19)](https://github.com/DhrupalCS/Database/assets/138115821/5f2afc3b-c611-4088-8a66-23ff97aa33fd)
+
+* We know that, in the databases, we store our data in tables. And the tables consist of columns. And each column has some attributes. So to see the attributes of the columns of a table, we use the DESCRIBE command.
+* As the name implies, the DESCRIBE command is used to view the definition of a table or a view, a procedure, etc. But, since we store the data in tables, we often use DESCRIBE command to describe the structure of a table.
+* When you use the DESCRIBE command, it displays the names of the columns, whether the columns are nullable or not, which means, the columns can contain NULL values or not, and the datatype definitions of these columns.
+* **-->** So, how can you use that?
+* **-->** You just write the command DESCRIBE, or DESC which is the abbreviation of DESCRIBE, followed by the table name.
+* **For EG:** You know that we have a table named "employees". And let’s say that we want to view the structure of the employee's table. For example, what are the columns of this table and the data types of these columns?
+
+* In this kind of situation, we use the DESC or DESCRIBE commands. We just write DESCRIBE and our table name which is employees.
+* So let's run it.
+
+* We can see that these are the names of the columns. All the columns of the employee's table. And you see that some of these columns can have NULL values, and some of them cannot. NOT NULL which are going to see in further lectures, means, you cannot insert NULL values into this column. And these are the data types of the columns. This column is in the number data type and this is in varchar2 and date, and others if there are. 
+
+* Now I want to show you an easier way of seeing the attributes of a table.
+
+* You can get a more detailed explanation of a table by using the SQL Developer tool. To do that, you need to select the table name here.
+* You can do that by double-clicking on it or you can select it normally. Then, you should press the Shift and F4 buttons together.
+
+* As you can see, SQL Developer shows us a more detailed explanation of the employee's table. I personally use that a lot more than the describe command. Because this one is easier to reach and you can see many more attributes of the table and the other objects connected to your table like constraints, triggers, indexes, etc.
+
+![Screenshot (22)](https://github.com/DhrupalCS/Database/assets/138115821/4fe79358-461f-4433-810c-155cac2a3fd4)
+
+# INFORMATION Command
+
+![Screenshot (20)](https://github.com/DhrupalCS/Database/assets/138115821/0d46a78a-7f44-4a0d-857d-7940b4b36fe3)
+
+*  The INFO command, which is an improved version of the DESC command.
+
+* As you know, to check the structure of a database object, -mostly a table-, we just write the command desc or describe, followed by the table name. So let's write employees and run it. You see that, the column list of the specified table is printed. Whether they are nullable or not, and their datatypes. 
+* For example, we have an employee_id column here and it is a not null column. This means it has to have a value for each row. And we know that it can’t have a value greater than six digits. But, I don’t know if that’s a primary key or not (which we are going to see in further lectures), but basically, a **primary key** is a key in a relational database that is unique for each row. And also neither I don’t see any column comments or table comments which are used to help other developers to know the purpose of the columns or tables. And I don’t know when the table was created, etc. So we cannot see this kind of extra information that we may need while coding, and we cannot see them by using the desc command. So, now let’s look at how to use the INFO command then.
+* I write information and then write the table name, employees. When I run that, as you can see, we get a lot more information here.
+
+![Screenshot (21)](https://github.com/DhrupalCS/Database/assets/138115821/d59961f8-9182-4cc9-adf6-ebb9016869b8)
+* We also have the columns list of the employees table. The first thing you’ll notice here is the employee_id column has an asterisk. That means, this is the primary key column of that table. Then, we also have the data type information of the columns, and its nullability. Also we have default values attached to these columns. That means, while creating the table, if we provide a default value for that column, when we insert a new record without specifying a value for that column, the default value will be inserted instead of a NULL value.
+ 
+![image](https://github.com/DhrupalCS/Database/assets/138115821/d4a23a78-79ec-4f3e-9e6e-afa792f3074c)
+
+* And then below that you see the list of indexes. You are also gonna learn what the indexes are but basically, indexes are used to speed up our query response times. You are also gonna learn what the indexes are but basically, indexes are used to speed up our query response times. And below that, you see a list of foreign key constraints. You will see these later, but basically, they show the connections of the other tables to the employees table by their constraints. This is sometimes really important. Because sometimes while you are trying to insert, update or delete something from the employees table, you may have some troubles because of these constraints. And in this case, this information can be very crucial.
 
