@@ -508,8 +508,8 @@ select * from chiggy.department;
 * **COMMIT**- The COMMIT is used to make the changes permanent on the database.
 * **ROLLBACK**-  the ROLLBACK restores the database to the last committed state. Which basically means, taking the changes back.
 * **SAVEPOINT**- The SAVEPOINT is used to temporarily save a transaction so that you can roll back to that point whenever you need.
-
-# Datatypes
+> # Retrieving Data
+##  Datatypes
 
 ![Screenshot (13)](https://github.com/DhrupalCS/Database/assets/138115821/9588095b-b7ab-480d-88b2-1aeeb9841256)
 
@@ -711,7 +711,7 @@ select * from chiggy.department;
 
 ***
 
-# What is a NULL Value
+## What is a NULL Value
 
 * NULL means unknown or nonexistent.
 
@@ -741,7 +741,7 @@ select * from chiggy.department;
 * Actually, the null values are really important because they work differently than the other values. And if you don’t know that, you may have some problems.
 * Just for a simple example, if you want to count the number of rows in a table, null values are not counted. Because the database thinks it is not a value. However, zeros, spaces, and empty strings are counted like the other values. So understanding that null actually doesn't exist is important.
 
-# DESCRIBE Command
+## DESCRIBE Command
 ![Screenshot (19)](https://github.com/DhrupalCS/Database/assets/138115821/5f2afc3b-c611-4088-8a66-23ff97aa33fd)
 
 * We know that, in the databases, we store our data in tables. And the tables consist of columns. And each column has some attributes. So to see the attributes of the columns of a table, we use the DESCRIBE command.
@@ -765,7 +765,7 @@ select * from chiggy.department;
 
 ![Screenshot (22)](https://github.com/DhrupalCS/Database/assets/138115821/4fe79358-461f-4433-810c-155cac2a3fd4)
 
-# INFORMATION Command
+## INFORMATION Command
 
 ![Screenshot (20)](https://github.com/DhrupalCS/Database/assets/138115821/0d46a78a-7f44-4a0d-857d-7940b4b36fe3)
 
@@ -799,7 +799,7 @@ INFORMATION employees;
 INFO departments;
 INFO+ employees;
 ```
-# SQL Statement Basics
+## SQL Statement Basics
 
 ![Screenshot (27)](https://github.com/DhrupalCS/Database/assets/138115821/ac4de769-54e1-40ab-9623-947e442d0e7d)
 
@@ -809,7 +809,7 @@ Select * from employee
 /
 ```
 
-# Using SELECT Statement
+## Using SELECT Statement
 
 ![Screenshot (28)](https://github.com/DhrupalCS/Database/assets/138115821/1952cf52-69eb-4f03-8e79-0948811741c5)
 ```
@@ -819,7 +819,7 @@ SELECT * FROM employees;
 --Retrieving specific column(s) from a table.
 SELECT first_name, last_name, email FROM EMPLOYEES;
 ```
-# Column Aliases
+## Column Aliases
 ![Screenshot (29)](https://github.com/DhrupalCS/Database/assets/138115821/e64c373c-4ce8-4880-9bdb-20a1702a7786)
 * If we want to use space or special characters in alias name when it should be done into inverted commas"".
 ```
@@ -829,7 +829,7 @@ SELECT first_name AS "My     Name", email "E-mail" FROM employees;
 SELECT first_name AS "My Name", email "E-mail" FROM employees; 
 SELECT employee_id, salary + nvl(salary*commission_pct,0) + 1000 new_salary, salary FROM employees;
 ```
-# Quote (q) Operator
+## Quote (q) Operator
 
 ![Screenshot (30)](https://github.com/DhrupalCS/Database/assets/138115821/0678d082-878b-4752-93f6-f58faa260521)
 * There is a table called dual in the Oracle Database. Sometimes, we may need to use this table in some specific situations.
@@ -876,7 +876,7 @@ select q'<I'm using quote operator in SQL statements>' as "Quote Operator" from 
 select q'dI'm using quote operator in SQL statementsd' as "Quote Operator" from dual;
 ```
 
-# DISTINCT & UNIQUE Operator
+## DISTINCT & UNIQUE Operator
 
 ![Screenshot (36)](https://github.com/DhrupalCS/Database/assets/138115821/4c1578b5-a0a7-44c3-ade6-e4bc3f006263)
 * The UNIQUE and DISTINCT keywords are completely the same. So what is the difference between them? The UNIQUE is there Oracle's old SQL syntax and still supported. It is basically the synonym of DISTINCT. Besides, the DISTINCT command belongs to the standard SQL, and the SELECT UNIQUE is non-standard. I mean, in other databases UNIQUE keyword may not be recognized at all. For this reason, I recommend you to use the DISTINCT keyword.
@@ -903,7 +903,7 @@ To see all rows we need to drag till down at last to check total number of recor
 
 ![Screenshot (39)](https://github.com/DhrupalCS/Database/assets/138115821/b0a09bda-7056-42b5-8b19-407725d684d0)
 
-# Concatenation Operators (||)
+## Concatenation Operators (||)
 
 ![Screenshot (40)](https://github.com/DhrupalCS/Database/assets/138115821/30efddb2-fbbc-43f2-bd30-4aa16e03245d)
 
@@ -918,7 +918,7 @@ SELECT street_address || ',' || city || ',' || postal_code || ',' || state_provi
 FROM locations;
 ```
 
-# Arithmetic Expressions and NULL Values
+## Arithmetic Expressions and NULL Values
 
 ![Screenshot (41)](https://github.com/DhrupalCS/Database/assets/138115821/7b9e3d9f-e8f1-438f-a6d3-59ae20aa49a3)
 
@@ -964,7 +964,7 @@ I hope that made sense I might have just made it more confusing. 1.2 is 120%, 0.
 ```
 
 > # Restricting Data
-# WHERE Clause
+## WHERE Clause
 ![Screenshot (45)](https://github.com/DhrupalCS/Database/assets/138115821/c584abc1-af10-4b78-a123-dceaa47f71a7)
 
 ```
@@ -972,7 +972,7 @@ SELECT * FROM employees;
 SELECT * FROM employees WHERE salary > 10000;
 SELECT * FROM employees WHERE job_id = 'IT_PROG';
 ```
-# Comparision Operators
+## Comparision Operators
 
 ![Screenshot (46)](https://github.com/DhrupalCS/Database/assets/138115821/d30af902-b1b8-41ce-b6d9-21c7467f8599)
 
@@ -984,7 +984,7 @@ SELECT * FROM employees WHERE hire_date > '01-JUN-05';
 SELECT * FROM employees WHERE hire_date = '21-MAY-07';
 SELECT * FROM employees WHERE manager_id = 100;
 ```
-# BETWEEN … AND Operator
+## BETWEEN … AND Operator
 
 ![Screenshot (47)](https://github.com/DhrupalCS/Database/assets/138115821/e0fe80f5-6d7e-430f-8a95-b00fc0a44119)
 
@@ -994,7 +994,7 @@ SELECT * FROM employees WHERE salary BETWEEN 10000 AND 14000;
 SELECT * FROM employees WHERE hire_date BETWEEN '07-JUN-02' AND '29-JAN-08';
 SELECT * FROM employees WHERE hire_date BETWEEN '07-JUN-02' AND '29-JAN-05';
 ```
-# IN Operator
+## IN Operator
 
 ![Screenshot (48)](https://github.com/DhrupalCS/Database/assets/138115821/5545a963-dc54-415d-b597-8a131062c9bb)
 
