@@ -9,8 +9,9 @@ For example, you are using your phones and using lots of applications. All your 
 
 * **What is Database?**
 = A database  is basically a place where we store an organized collection of data. This means it is an electronic system that allows us to store the data, then easily access it, manipulate it, or retrieve it efficiently.
+* The database mainly consists of TABLEs. And these tables consist of COLUMNs and ROWs.
 
-In real usage, a database consists of storage, memory, processor, and software.
+* In real usage, a database consists of storage, memory, processor, and software.
 So with this software, we can easily store and organize our data into that storage devices.
 They might be different in different databases, but you can think of them as the hard drives on your computer. Most basically, a database is a software that you can install into your computer or some other place that organizes your data systematically, then you can easily query and manipulate that data efficiently, no matter how big it is!
 
@@ -445,6 +446,39 @@ SQL> alter user sys identified by Test
 ```
 run 1 by one and it will work.
 
+# Create a user
+* First create a new connection as sys as sysdba.
+
+![Screenshot (25)](https://github.com/DhrupalCS/Database/assets/138115821/2e9b91c7-4e02-4f1a-b545-be33e3b002f1)
+* XEPDB1 is a pluggable database.
+
+* Create a user under that from other users - add user.
+```
+CREATE USER intro_user IDENTIFIED BY mypassword;
+GRANT CONNECT TO intro_user;
+GRANT CREATE SESSION, GRANT ANY PRIVILEGE TO intro_user;
+GRANT UNLIMITED TABLESPACE TO intro_user;
+GRANT CREATE TABLE TO intro_user;
+```
+* Then create a new connection with this user-pass.
+* Main database which we did with sys is a admin one so we can fetch all other users data in this.
+* First database - sys, Users created - Test, Chiggy
+* Second Database - Dhupu, Logged in with Chiggy, Table created- department
+* If you wanted to check the department table of chiggy from sys database then query would be
+```
+select * from chiggy.department;
+```
+
+
+![Screenshot (26)](https://github.com/DhrupalCS/Database/assets/138115821/062cff67-49f3-49bf-80d1-cf7d6efdcb12)
+* **Login into SQLPlus**
+* Open CMD
+* sqlplus user/pass@pluggabledatabasename
+* SQL>
+* it should connect
+* You can run all the queries which you had created in oracle. Just you have to run commit; query in SQL Developer after doing all changes like insert update etc. and if you created anything through CMD then after done run commit; query.
+
+
 # SQL Statements
 * The structured query language `allows` us to perform certain operations on the database. And we do these operations by performing basically these SQL statements. And these statements can be categorized into 4 types by their functionalities.
 
@@ -744,7 +778,173 @@ run 1 by one and it will work.
 ![Screenshot (21)](https://github.com/DhrupalCS/Database/assets/138115821/d59961f8-9182-4cc9-adf6-ebb9016869b8)
 * We also have the columns list of the employees table. The first thing you’ll notice here is the employee_id column has an asterisk. That means, this is the primary key column of that table. Then, we also have the data type information of the columns, and its nullability. Also we have default values attached to these columns. That means, while creating the table, if we provide a default value for that column, when we insert a new record without specifying a value for that column, the default value will be inserted instead of a NULL value.
  
-![image](https://github.com/DhrupalCS/Database/assets/138115821/d4a23a78-79ec-4f3e-9e6e-afa792f3074c)
+![Screenshot (23)](https://github.com/DhrupalCS/Database/assets/138115821/3ba67572-1001-4807-9c4b-e191c671aec9)
 
 * And then below that you see the list of indexes. You are also gonna learn what the indexes are but basically, indexes are used to speed up our query response times. You are also gonna learn what the indexes are but basically, indexes are used to speed up our query response times. And below that, you see a list of foreign key constraints. You will see these later, but basically, they show the connections of the other tables to the employees table by their constraints. This is sometimes really important. Because sometimes while you are trying to insert, update or delete something from the employees table, you may have some troubles because of these constraints. And in this case, this information can be very crucial.
+* So, let’s make one more example. As I said before, we can shorten the information command as info as well, just as we did in the describe command. As I said before, we can shorten the information command as info as well, just as we did in the describe command. So let’s do this. I write the command info. **INFO Department;** and when I run that, it'll work the same as the INFORMATION command.
 
+* And lastly, I want to mention that, we have a little bit different usage of the "info" command. This is the info+ command which allows us to see some more column statistics. So, let’s look at info+ plus for the employee's table.
+
+![Screenshot (24)](https://github.com/DhrupalCS/Database/assets/138115821/93b918c0-e4ac-4061-83f5-61bddafe8da4)
+* If I run that, as you can see, instead of getting column comments, now we’re getting some useful column statistics. 
+* So, let me explain these new stats basically. "Low value" means the smallest value of that column in that table. If the value is a number, you see the smallest integer for that column,
+
+* If the value is a string, then you'll see a value that comes first alphabetically. High value means the greatest value for that column. If the value is a number, you see the greatest integer for that column. If the value is a string, then you'll see a value that comes last alphabetically.
+* The next column is, histogram. A histogram simply means a special type of column statistics that provide more detailed information about the data distribution in a table column.
+
+* **Code** 
+```
+DESC employees;
+INFORMATION employees;
+INFO departments;
+INFO+ employees;
+```
+# SQL Statement Basics
+
+![Screenshot (27)](https://github.com/DhrupalCS/Database/assets/138115821/ac4de769-54e1-40ab-9623-947e442d0e7d)
+
+```
+Select * from employee;
+Select * from employee
+/
+```
+
+# Using SELECT Statement
+
+![Screenshot (28)](https://github.com/DhrupalCS/Database/assets/138115821/1952cf52-69eb-4f03-8e79-0948811741c5)
+```
+--Retrieving all the columns(fields) from a table. 
+SELECT * FROM employees;
+
+--Retrieving specific column(s) from a table.
+SELECT first_name, last_name, email FROM EMPLOYEES;
+```
+# Column Aliases
+![Screenshot (29)](https://github.com/DhrupalCS/Database/assets/138115821/e64c373c-4ce8-4880-9bdb-20a1702a7786)
+* If we want to use space or special characters in alias name when it should be done into inverted commas"".
+```
+SELECT first_name, last_name, email FROM employees; 
+SELECT first_name AS name, last_name as surname, email FROM employees; 
+SELECT first_name AS "My     Name", email "E-mail" FROM employees; 
+SELECT first_name AS "My Name", email "E-mail" FROM employees; 
+SELECT employee_id, salary + nvl(salary*commission_pct,0) + 1000 new_salary, salary FROM employees;
+```
+# Quote (q) Operator
+
+![Screenshot (30)](https://github.com/DhrupalCS/Database/assets/138115821/0678d082-878b-4752-93f6-f58faa260521)
+* There is a table called dual in the Oracle Database. Sometimes, we may need to use this table in some specific situations.
+* Let's query from this table first. I write
+`select * from dual;`
+* And if I run that, you see that there is only one column and one row in this table.
+![Screenshot (31)](https://github.com/DhrupalCS/Database/assets/138115821/e254d282-10e6-42bc-8306-91a1b76ad6ce)
+* If so, why do we use the dual table?
+
+It's a sort of dummy table with a single row used for selecting something when you're not actually interested in the data, but instead, want to show the results of some functions, etc. As I said, it is generally used by developers to show or explain something.
+* Let me show you this through some examples.
+* Sometimes, we may need to get specific texts as the output. Let's write a query including a text then. I write select for example
+`select My Name is Adam from dual;`
+![Screenshot (32)](https://github.com/DhrupalCS/Database/assets/138115821/47f82c8f-e987-43ce-b394-130486a07630)
+
+* You see that we have an error. So, how can I print this string in the output? If I enclose this text with the single quote operators and run that query again.
+`select 'My Name is Adam' as "Output" from dual;`
+
+![Screenshot (33)](https://github.com/DhrupalCS/Database/assets/138115821/46fbf0e5-529d-4b27-9b69-9b5687e11718)
+* The quotation mark is used to increase readability and usability. 'q' is used when we have special characters in it.
+* For example:-
+![Screenshot (34)](https://github.com/DhrupalCS/Database/assets/138115821/53698f75-0dc3-4dad-94d8-16cdfc9d5079)
+* In the above eg, we've used ' this character and run it. error shows coz it has a special character so need to use 'q'.
+* As you can see, we get an error. The query cannot be executed. Because the single quote has a special meaning in SQL. The Oracle Database server thinks that the characters of the text are starting from here and ends in here. the rest of them are not interpreted as a part of the text. Because these are not enclosed with the single quote characters. The compiler thinks that these are the SQL-reserved words like select, where, etc. And since these are not reserved words, we get an error. 
+* So, how can I handle that?
+* If I want to write a special character like a single quote within a text in an SQL statement, then, I need to write another single quote as an escape character.
+`select 'I''m using quote operator in SQL statements' as "Output" from dual;
+`
+* In this way, I say to the compiler that, the next character after the single quote character which is inside of my text is not an escape character. It’s a part of my text. And assume that if I need to write single quote characters one hundred times in a text, I need to write one more single quote for each one of them. But basically, I can write the same text easier by using the quote operator.
+
+![Screenshot (35)](https://github.com/DhrupalCS/Database/assets/138115821/e5078098-9fdd-49ef-9cc7-833bf54fafb9)
+
+* As you can see if we use 'q' then it works properly.
+* Here is how quotation marks are used in SQL statements. The letter q, in upper or lower case, doesn't matter followed by a single quote character and followed by a left square bracket. These three characters must be in this order.
+* we can use all these characters, or even any letter, or asterisk, etc. So it doesn’t need to be a square bracket. It can be anything else. But we generally use the square brackets among the developers because it is easier to understand and like a standard. But these usages having asterisk characters as delimiters, or a letter, which is b here, are completely valid. So, let me show you some examples of that. I have used the square brackets as delimiters here.
+*  But I can change these brackets with something like <>, any alphabet etc.
+* But, bear in mind that it needs to start and end with the same character if you use a letter as delimiters.
+```
+select * from dual;
+select 'My Name is Adam' as "Output" from dual;
+select 'I''m using quote operator in SQL statements' as "Output" from dual;
+select q'[I'm using quote operator in SQL statements]' as "Quote Operator" from dual;
+select q'<I'm using quote operator in SQL statements>' as "Quote Operator" from dual;
+select q'dI'm using quote operator in SQL statementsd' as "Quote Operator" from dual;
+```
+
+# DISTINCT & UNIQUE Operator
+
+![Screenshot (36)](https://github.com/DhrupalCS/Database/assets/138115821/4c1578b5-a0a7-44c3-ade6-e4bc3f006263)
+* The UNIQUE and DISTINCT keywords are completely the same. So what is the difference between them? The UNIQUE is there Oracle's old SQL syntax and still supported. It is basically the synonym of DISTINCT. Besides, the DISTINCT command belongs to the standard SQL, and the SELECT UNIQUE is non-standard. I mean, in other databases UNIQUE keyword may not be recognized at all. For this reason, I recommend you to use the DISTINCT keyword.
+
+![Screenshot (37)](https://github.com/DhrupalCS/Database/assets/138115821/449eae5f-8ff2-432a-a83c-be0b8cb1aa8d)
+
+* There are some invalid usages of the DISTINCT operator. So what are they? The DISTINCT operator is a row-based operator. It means, only one distinct operator is used in a SELECT statement.
+
+```
+SELECT first_name FROM employees;
+SELECT distinct first_name FROM employees;
+SELECT unique first_name FROM employees;
+SELECT distinct job_id, distinct department_id FROM employees; **Error**
+SELECT distinct job_id, department_id FROM employees;
+SELECT distinct job_id FROM employees;
+SELECT distinct job_id, department_id, first_name FROM employees;
+SELECT job_id, distinct department_id, first_name FROM employees; **Error**
+```
+
+* If we want to check the total number of rows fetch after run the query then go to output in Query Result then right click on that and select count rows.
+![Screenshot (38)](https://github.com/DhrupalCS/Database/assets/138115821/c8d83025-4391-4cc9-94d1-e2b7841130af)
+* It mainly used when we have more than 50 rows coz output shows first 50.
+To see all rows we need to drag till down at last to check total number of records. Instead you can check with count rows.
+
+![Screenshot (39)](https://github.com/DhrupalCS/Database/assets/138115821/b0a09bda-7056-42b5-8b19-407725d684d0)
+
+# Concatenation Operators (||)
+
+![Screenshot (40)](https://github.com/DhrupalCS/Database/assets/138115821/30efddb2-fbbc-43f2-bd30-4aa16e03245d)
+
+```
+SELECT 'My Name is Alex' FROM employees;
+SELECT 'My Name is ' || first_name FROM employees;
+SELECT 'The commission percentage is ' || commission_pct AS concatenation,commission_pct FROM employees;
+SELECT first_name || ' ' || last_name AS "full name" FROM employees;
+SELECT * FROM employees;
+SELECT * FROM locations;
+SELECT street_address || ',' || city || ',' || postal_code || ',' || state_province || ',' || country_id AS "full address" 
+FROM locations;
+```
+
+# Arithmetic Expressions and NULL Values
+
+![Screenshot (41)](https://github.com/DhrupalCS/Database/assets/138115821/7b9e3d9f-e8f1-438f-a6d3-59ae20aa49a3)
+
+![Screenshot (43)](https://github.com/DhrupalCS/Database/assets/138115821/7c242554-264c-4afb-a004-8353a07f0cab)
+
+* Any calculation performed with the NULL value returns NULL. I can say that in almost all operations except for the concatenation performed by the null values will return null.
+
+* It's so likely that your data will often contain some null values, and it needs to be handled. And null values can often lead to mistakes in your calculations, and as a result, learning how to deal with the Null values is critically important.
+
+* For this reason, you are going to see how to handle the NULL values by using some SQL functions in further lectures. But for now, it’s enough to know that any calculation performed by the NULL value returns NULL.
+
+* When I query the employees table select * from employees. You see that the majority of the commission percentages are null in our table. So, let's write salary comma, salary is multiplied by commission percentage and run it.
+
+`SELECT salary, salary*manager_ID, manager_ID FROM employee;`
+
+![Screenshot (44)](https://github.com/DhrupalCS/Database/assets/138115821/933b7d2c-d414-43f7-b1dd-c5b3b78223bd)
+
+* As you can see , if we do any arithmetic operation with a column which is NULL shows null it will show null if we do any arithmetic operation.
+
+```
+SELECT * FROM employees;
+SELECT employee_id, salary, salary*12 as annual_salary FROM employees;
+SELECT employee_id, salary, salary+100*12 as annual_salary FROM employees; --> as BODMAS - it will first multiply and then add
+SELECT employee_id, salary, (salary+100)*12 as annual_salary FROM employees; -->so add parentheses() so it will count that first.
+SELECT sysdate FROM dual; --> sysdate = current date
+SELECT sysdate + 4 FROM dual;
+SELECT employee_id, hire_date, hire_date+5 FROM employees;
+SELECT salary, salary*commission_pct, commission_pct FROM employees;
+```
