@@ -948,3 +948,65 @@ SELECT sysdate + 4 FROM dual;
 SELECT employee_id, hire_date, hire_date+5 FROM employees;
 SELECT salary, salary*commission_pct, commission_pct FROM employees;
 ```
+
+* **Query**
+
+* Write a SQL Query to Calculate New Salaries
+Assume that the company you work in wants to increase the salaries by 20% this year, and also wants to add 1000 as bonus to each salary after 20% increase. Based on this information, write a SQL query that returns the new salaries from the EMPLOYEES table.
+
+* Your query should return the employee_id, salary and new_salary columns.(new_salary should be the alias for the calculated salary)
+
+`SELECT employee_id, salary, salary * 1.2 + 1000 AS new_salary FROM employees;`
+```
+1 is equal to a whole.
+Image 1 as equal to 100%. Now as a decimal, 20% would be 0.2 so when you add 20% to something you multiply by 1.2 as you then have that 1 whole plus the 20%.
+I hope that made sense I might have just made it more confusing. 1.2 is 120%, 0.2 is 20% and 1 is 100%
+```
+
+> # Restricting Data
+# WHERE Clause
+![Screenshot (45)](https://github.com/DhrupalCS/Database/assets/138115821/c584abc1-af10-4b78-a123-dceaa47f71a7)
+
+```
+SELECT * FROM employees;
+SELECT * FROM employees WHERE salary > 10000;
+SELECT * FROM employees WHERE job_id = 'IT_PROG';
+```
+# Comparision Operators
+
+![Screenshot (46)](https://github.com/DhrupalCS/Database/assets/138115821/d30af902-b1b8-41ce-b6d9-21c7467f8599)
+
+```
+SELECT * FROM employees;
+SELECT * FROM employees WHERE salary > 10000;
+SELECT * FROM employees WHERE salary < 10000;
+SELECT * FROM employees WHERE hire_date > '01-JUN-05';
+SELECT * FROM employees WHERE hire_date = '21-MAY-07';
+SELECT * FROM employees WHERE manager_id = 100;
+```
+# BETWEEN … AND Operator
+
+![Screenshot (47)](https://github.com/DhrupalCS/Database/assets/138115821/e0fe80f5-6d7e-430f-8a95-b00fc0a44119)
+
+* The date values must be enclosed within the single quotes.
+```
+SELECT * FROM employees WHERE salary BETWEEN 10000 AND 14000;
+SELECT * FROM employees WHERE hire_date BETWEEN '07-JUN-02' AND '29-JAN-08';
+SELECT * FROM employees WHERE hire_date BETWEEN '07-JUN-02' AND '29-JAN-05';
+```
+# IN Operator
+
+![Screenshot (48)](https://github.com/DhrupalCS/Database/assets/138115821/5545a963-dc54-415d-b597-8a131062c9bb)
+
+```
+SELECT * FROM employees 
+    WHERE employee_id IN (50, 100, 65, 210)
+SELECT * FROM employees 
+    WHERE employee_id IN (50, 100, 65, 210, 150);
+SELECT * FROM employees 
+    WHERE first_name IN ('Steven', 'Peter', 'Adam');
+SELECT * FROM employees 
+    WHERE first_name IN ('Steven', 'Peter', 'Adam', 'aa');
+SELECT * FROM employees 
+    WHERE hire_date IN ('08-MAR-08', '30-JAN-05');
+```
