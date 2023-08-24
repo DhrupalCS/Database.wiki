@@ -1392,9 +1392,7 @@ SET DEFINE ON;
 * As you can see, in this way, the SQL Developer used the ampersand character as a normal character, instead of a substitution variable identifier. And the prompt window didn’t appear and our query worked successfully.
 
 > # Single-Row Functions
-
-## Single Row Functions
-
+## Functions
 ![Screenshot (81)](https://github.com/DhrupalCS/Database/assets/138115821/9068775d-b167-4de7-8f2d-e98e5cd61e94)
 
 * The functions like some little machines that run specific tasks in a factory. You put something in a machine, then press the start button. It does the job and returns something out. Just like these machines, the functions have pretty similar usages.
@@ -1404,8 +1402,203 @@ SET DEFINE ON;
 *  if we need to use a particular code once or twice, then there is no need to create a function for that. **But** if we need to use that specific code several times and for the same purpose, we can create a function for that and reuse it wherever and whenever we need.
 * When you create a function, it is compiled and stored in the database. So because of that, it is also called as stored functions.
 
+## Types of Functions
+
+![Screenshot (82)](https://github.com/DhrupalCS/Database/assets/138115821/27c7b3d5-f2c9-46d0-b52c-0c573998df3b)
+
+* The single row functions, as the name implies, gets only one row as input and return only one result as output.
+* On the other hand, multiple row functions, which can also be called as group functions get more than one row as input and return one result as output for that group of rows. One result for multiple rows.
+
+## Single-Row Functions
+
+![Screenshot (83)](https://github.com/DhrupalCS/Database/assets/138115821/78157947-4112-4183-9265-3d01a8331074)
+
+* Nested means using a function inside of a function. The output of the inner function will be the input for the outer function. This is frequently used amongst the developers, so please listen to me carefully. I write more than one function and one is inside of the other one. The nested functions are evaluated from the most inner function to the outermost one. 
+
+* The returning data type can be different than the input types. **That means**, for example, I can use a string as the input value, but the output of the function can be a number or something else. It can be the same as well. But bear in mind that the type of the output needs to be certain. I mean, if you created the function to return a number value, it will definitely return a number value. It cannot return a string or another data type. The same goes for the input parameters as well. If the input parameter is a number data type, you can not pass in a data value for that parameter. You will understand better when you see the examples.
+
+![Screenshot (84)](https://github.com/DhrupalCS/Database/assets/138115821/168b1298-f21a-4a85-ad91-987f33f043aa)
+
+![Screenshot (85)](https://github.com/DhrupalCS/Database/assets/138115821/c8b48046-40f0-4380-aa0e-efe505529fdc)
+
+## Character Functions - Case Conversion (LOWER, UPPER, INITCAP) Functions
+
+![Screenshot (86)](https://github.com/DhrupalCS/Database/assets/138115821/dd0f9656-ecd4-4686-a9ee-35875c068d5a)
+
+![Screenshot (87)](https://github.com/DhrupalCS/Database/assets/138115821/85b5908e-4015-4dcf-9e19-d7a52f2b3e13)
+
+
+```
+SELECT first_name, UPPER(first_name), 
+       last_name, LOWER(last_name), 
+       email, INITCAP(email) FROM employees;
+       
+SELECT first_name, UPPER(first_name), 
+       last_name, LOWER(last_name), 
+       email, INITCAP(email) FROM employees
+WHERE job_id = 'IT_PROG';
+
+SELECT first_name, UPPER(first_name), 
+       last_name, LOWER(last_name), 
+       email, INITCAP(email),
+       UPPER('bmw i8')FROM employees
+WHERE job_id = 'IT_PROG';
+```
+
+* If I wanted to find some name with particular surname like 'King'. 
+```
+Query - Select * from employee where last_name='KING'
+Result - No rows
+
+Query - Select * from employee where last_name='king'
+Result - No rows
+
+```
+* No rows selected because character matching is case sensitive in Oracle and we cannot get the related rows unless they have an exact match. Actually, this is a common problem in real business. Because most of the time you will need to query from an unstructured data.
+* For example, some users will type in their names in uppercase, some in lowercase or some maybe in initcap, or maybe if they have multiple names. The combination of all. To be clearer, even to users, having the same last name such as King can write their names differently. But that doesn't change the fact that their last names are king.
+
+* So when your manager asks you to get the users whose last names are king, you need to find a way to get them both. So how can we handle that problem?
+* The answer is using the case conversion functions, of course. So how do we do that? Actually, it is quite simple.
+* If I enclose the last name column with the lower function because we typed our text in lower case on the other side of the comparison. Same with upper and initcap.
+
+```
+SELECT * FROM employees
+WHERE last_name = 'KING';
+
+SELECT * FROM employees
+WHERE last_name = 'king';
+
+SELECT * FROM employees
+WHERE LOWER(last_name) = 'king'; --> first converted whole text in lower and then mentioned in lower to find.
+
+SELECT * FROM employees
+WHERE UPPER(last_name) = 'KING';
+
+SELECT * FROM employees
+WHERE INITCAP(last_name) = 'King';
+```
+
+## Character Functions - Character Manipulation Functions (Part 1)
+
+![Screenshot (88)](https://github.com/DhrupalCS/Database/assets/138115821/8db05be8-3d49-49c5-aa0b-f617c37f5a53)
+
+* The character manipulation functions are used to extract change format or alter a character string. One or more characters or words are parsed into a character manipulation function, and the function will then perform its functionality on the input strings and return the changed, extracted, countered or altered value.
+
+* **The Substr function**
+```
+Syntax- SUBSTR(source_string, position[,length])
+Example- SUBSTR('Sql Course',1,3)
+Result- Sql
+```
+```
+Substr stands for substring.
+This function extracts a substring of a determined length from a string.
+We pass in a source string into this function as the first parameter.
+As you know from the previous lessons, I said that the single row functions may take in more than one parameter.
+So I passed in the course text as the first parameter to this function.
+This is the source string that the substring will be taken from.
+And the second parameter is the starting position.
+It means the character position in the source string where you want to start extracting.
+By the way, please keep in mind that the first position starts from one, not zero as in many other programming languages.
+I mean, unlike some other programming languages, the index of the first character is one in SQL, not zero.
+And the third parameter is the substring length parameter.
+The length parameter is optional, as you can see, and it specifies how many characters to be extracted from the source string.
+So for the first example, let's say we want to extract a new substring starting from the first character,
+which is s and ends when itrillioneached to the third character, which is L.
+So first I write base or source string, and then I pass in the starting position and after that I pass in the length parameter.
+If the length parameter is not specified, then the substring will return everything from the starting
+position to the end of the string by default.
+In our case, I want to extract three characters starting from the first character of the source string.
+So if I run that, the result will be SQL here.
+This is how we use the Substr function.
+By the way, do not confuse with the length parameter here.
+It means the number of characters to be extracted.
+That doesn't mean finishing position for extraction.
+I mean, if the starting position would be five and the length would be two.
+Let's count it quickly.
+One, two, three, four, five.
+The fifth character.
+In other words, the starting position is C here.
+By the way, do not forget that the spaces are also characters, which means they are also counted.
+So after the fifth character, which is See here, got me two characters, including the fifth one.
+So this function extracts the characters C and O.
+I mean the extracted substring will be co.
+If value is Dhrupal. Query- SUBSTR('Dhrupal',1,3) = Dhr
+SUBSTR('Dhrupal',2,5) = hrupa  --> 2 means from which letter you want and 5 means total letters.
+SUBSTR('Dhrupal',2) = hrupal
+```
+
+* If the string is not long enough, it returns only the existing ones. If there are more characters than the specified length, then it returns only as much as the specified length.
+
+`SUBSTR('Dhupu',2,6) = hupu --> it wants total 6 letters but string is not long enough.`
+* If the string is 'Chig' and query = SUBSTR('Chig',5,7) = As it wants to start from 5 letter but as total number of letter is 4 so it'll show NULL.
+
+
+
+* **Length Function**
+```
+Syntax- LENGTH(string)
+Example- LENGTH('Sql Course')
+Result- 10
+```
 
 
 
 
 
+
+
+```
+SELECT first_name, SUBSTR(first_name,3,6), SUBSTR(first_name,3),
+    last_name, LENGTH(last_name)
+    FROM employees;
+SELECT CONCAT(first_name,last_name)
+    FROM employees;
+SELECT CONCAT(CONCAT(first_name,last_name),employee_id)
+    FROM employees;
+SELECT first_name || last_name || employee_id
+    FROM employees;
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', 17, 3) FROM dual; 
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', 1, 3) FROM dual;
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', -1, 3) FROM dual;
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', -1, 1) FROM dual;
+SELECT INSTR('I am learning how to use functions in Oracle', 'in', -1, 1) FROM dual;
+SELECT INSTR('I am learning how to use functions in Oracle', 'in', 1, 1) FROM dual;
+SELECT first_name,INSTR(first_name,'a') from employees;
+
+SELECT TRIM ('     My Name is Adam   ') trm from dual;
+SELECT TRIM (' ' FROM '     My Name is Adam   ') trm from dual;
+SELECT TRIM (BOTH ' ' FROM '     My Name is Adam   ') trm from dual;
+SELECT TRIM (LEADING ' ' FROM '     My Name is Adam   ') trm from dual;
+SELECT TRIM (TRAILING ' ' FROM '     My Name is Adam   ') trm from dual;
+SELECT TRIM (TRAILING 'm' FROM '     my Name is Adam   ') trm from dual;
+SELECT TRIM (TRAILING 'm' FROM 'my Name is Adam') trm from dual;
+SELECT TRIM (TRAILING 'm' FROM 'my Name is Adammmmm') trm from dual;
+SELECT TRIM (LEADING 'm' FROM 'my Name is Adam') trm from dual;
+SELECT TRIM (BOTH 'm' FROM 'my Name is Adam') trm from dual;
+SELECT TRIM ('m' FROM 'my Name is Adam') trm from dual;
+SELECT TRIM ('m' FROM 'my Name is Ada') trm from dual;
+SELECT TRIM (TRAILING 'm' FROM 'my Name is Ada') trm from dual;
+SELECT TRIM (TRAILING 'my' FROM 'my Name is Ada') trm from dual;
+
+SELECT RTRIM ('  my Name is Adam  ') trm from dual;
+SELECT LTRIM ('  my Name is Adam  ') trm from dual;
+SELECT LTRIM ('  my Name is Adam  ', 'my') trm from dual;
+SELECT LTRIM ('my Name is Adam', 'my') trm from dual;
+SELECT RTRIM ('my Name is Adam', 'my') trm from dual;
+SELECT RTRIM ('my Name is Adammmm', 'my') trm from dual;
+SELECT LTRIM ('www.mywebsite.com', 'w.') trm from dual;
+SELECT LTRIM ('234234217www.mywebsite.com', '0123456789') trm from dual;
+
+select first_name, replace(first_name,'a') rpl from employees;
+select first_name, replace(first_name,'a','-') rpl from employees;
+select first_name, replace(first_name,'le','-') rpl from employees;
+select first_name, replace(first_name,'und','-') rpl from employees;
+
+select first_name, LPAD(first_name,10,'*') pad from employees;
+select first_name, RPAD(first_name,10,'*') pad from employees;
+select first_name, RPAD(first_name,6,'*') pad from employees;
+select first_name, LPAD(first_name,6,'*') pad from employees;
+select first_name, LPAD('My name is ',20,'-') pad from employees;
+select first_name, LPAD('My name is '||last_name ,20,'-') pad from employees;
+```
