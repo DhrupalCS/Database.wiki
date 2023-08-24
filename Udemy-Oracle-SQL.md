@@ -1335,3 +1335,77 @@ UNDEF column_name;
 DEF column_name;
 ```
  * you can use DEF and UNDEF instead of DEFINE and UNDEFINE commandsvlike the DESC instead of DESCRIBE command.
+
+## ACCEPT and PROMPT Commands
+
+![Screenshot (78)](https://github.com/DhrupalCS/Database/assets/138115821/3767a470-986e-4b69-9815-ac2b56c7c905)
+
+```
+ACCEPT emp_id PROMPT 'Please Enter a valid Employee ID:';
+
+SELECT employee_id, first_name, last_name, salary
+FROM employees
+WHERE employee_id = &emp_id; --> stores until session ends so must undefine
+
+UNDEFINE emp_id;
+
+ACCEPT min_salary PROMPT 'Please specify the MINIMUM salary:'
+ACCEPT max_salary PROMPT 'Please specify the MAXIMUM salary:'
+SELECT employee_id, last_name, salary 
+FROM employees
+WHERE salary BETWEEN &min_salary AND &max_salary;
+UNDEFINE min_sal;
+UNDEF max_sal;
+```
+
+## SET VERIFY ON / SET VERIFY OFF Commands
+
+![Screenshot (79)](https://github.com/DhrupalCS/Database/assets/138115821/06de9066-b030-4792-a3bc-788f9f6541fe)
+
+
+![Screenshot (80)](https://github.com/DhrupalCS/Database/assets/138115821/2e782c35-dc91-4774-b6f4-ce4cc53f61fa)
+
+* First query - set verify on; run it. then select query - select first_name, last_name, department_id from employee where department_id=&deptno;
+and don't run it but select that query and f5 (Run Script). dialog box will open and put your value and enter it'll show as which value we put.
+* if we run set verify off and then f5 that query then put value in dialog box but will show nothing.
+
+```
+SELECT employee_id, first_name, last_name, department_id
+FROM employees WHERE department_id = &dept_id;
+
+SET VERIFY ON;
+SET VERIFY OFF;
+
+SELECT * FROM departments WHERE department_name = 'R&D';
+SET DEFINE OFF;
+SET DEFINE ON;
+```
+
+* I want to mention something really important about substitution variables.
+* Suppose that we have a department named R&D which stands for Research and Development departments in the departments table?
+* So I write SELECT * FROM departments WHERE department_name=‘R&D’;
+* So, if I try to execute this query, a prompt window appeared asking me to enter a value for D. But, this not what I wanted.
+* I don’t mean that this is a substitution variable. This is the normal character ampersand in the alphabet.I just want to get this department right? Although, this is not meant to be a substitution variable the SQL Developer or SQL Plus think that this is a substitution variable. So even if you type a valid department name here, since it will add the R here to the beginning of the text, it will not work But that is not our point actually. Now I want to get the department R&D and I cannot do that.So, is there a way to get rid of this confusion? Yes, there is.
+
+* In these kinds of situations, Oracle allows us to use the "SET DEFINE OFF command" to inform the SQL Developer or SQL*Plus that I will not use a substitution variable in this session anymore.
+*  I write SET DEFINE OFF. And execute it. Great. Now let’s execute our query again.
+* As you can see, in this way, the SQL Developer used the ampersand character as a normal character, instead of a substitution variable identifier. And the prompt window didn’t appear and our query worked successfully.
+
+> # Single-Row Functions
+
+## Single Row Functions
+
+![Screenshot (81)](https://github.com/DhrupalCS/Database/assets/138115821/9068775d-b167-4de7-8f2d-e98e5cd61e94)
+
+* The functions like some little machines that run specific tasks in a factory. You put something in a machine, then press the start button. It does the job and returns something out. Just like these machines, the functions have pretty similar usages.
+
+* In SQL programming, in simple terms, a function is a subprogram that is used to return a single value. And Oracle provides so many built in functions that are incredibly useful to manipulate the data values.
+* They allow us to reuse the code any time we want by just calling the function name instead of writing the whole code over and over again. So that simplifies our programs.
+*  if we need to use a particular code once or twice, then there is no need to create a function for that. **But** if we need to use that specific code several times and for the same purpose, we can create a function for that and reuse it wherever and whenever we need.
+* When you create a function, it is compiled and stored in the database. So because of that, it is also called as stored functions.
+
+
+
+
+
+
