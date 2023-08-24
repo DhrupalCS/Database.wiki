@@ -997,16 +997,341 @@ SELECT * FROM employees WHERE hire_date BETWEEN '07-JUN-02' AND '29-JAN-05';
 ## IN Operator
 
 ![Screenshot (48)](https://github.com/DhrupalCS/Database/assets/138115821/5545a963-dc54-415d-b597-8a131062c9bb)
+* You can use up to 1000 values in the IN list, but actually, it is not recommended for the performance aspect. You can have better information in my SQL Tuning course about the IN clause performance.
+
+* The first names are not ordered this time. So why's that? Actually, this is very advanced for you for now. But I want to mention basically here. You will learn the "Indexes" in this course. They are like the indexes of the books. And the indexes store the data in order. So if the column you use in the IN clause has an index on it, you will see the data are ordered alphabetically, numerically, etc., depending on the data type of that column. If not, it will return in the insertion order.
+```
+SELECT * FROM employees 
+    WHERE first_name IN ('Steven', 'Peter', 'Adam'); 
+```
+
+* In alphabet, it wont come in order, it'll show how we wrote like Steven, Peter, Adam.
+
 
 ```
 SELECT * FROM employees 
-    WHERE employee_id IN (50, 100, 65, 210)
+    WHERE employee_id IN (50, 100, 65, 210)  --> We have mentioned number unordered but in result it'll show sort like 50, 65, 100, 210
 SELECT * FROM employees 
     WHERE employee_id IN (50, 100, 65, 210, 150);
 SELECT * FROM employees 
-    WHERE first_name IN ('Steven', 'Peter', 'Adam');
+    WHERE first_name IN ('Steven', 'Peter', 'Adam'); --> In alphabet, it want come in order, it'll show how we wrote like Steven, Peter, Adam.
 SELECT * FROM employees 
     WHERE first_name IN ('Steven', 'Peter', 'Adam', 'aa');
 SELECT * FROM employees 
     WHERE hire_date IN ('08-MAR-08', '30-JAN-05');
 ```
+
+## LIKE Operator
+
+![Screenshot (49)](https://github.com/DhrupalCS/Database/assets/138115821/cdc5d450-d117-4ac8-bce7-5e80b5f9ddbf)
+
+* When you do not know the exact value to search for, or you want to get the values which include your search text, you can use the LIKE operators to perform searches on similar values in strings. The similar values are given by a pattern that has to be matched. The pattern matching operation is referred to as a wildcard search.
+* The strings are case-sensitive.
+
+```
+SELECT * FROM employees;
+SELECT * FROM employees WHERE job_id = 'SA_REP'; 
+SELECT * FROM employees WHERE job_id LIKE 'SA_REP';  --> without Wildcard Operator 
+SELECT * FROM employees WHERE job_id LIKE 'SA%';  
+SELECT * FROM employees WHERE first_name LIKE 'A%';
+SELECT * FROM employees WHERE first_name LIKE '%A';
+SELECT * FROM employees WHERE first_name LIKE '%a';
+SELECT * FROM employees WHERE first_name LIKE '%a%';
+SELECT * FROM employees WHERE first_name LIKE '_r%';
+```
+
+## IS NULL Operator
+
+![Screenshot (50)](https://github.com/DhrupalCS/Database/assets/138115821/fa35096d-910c-4920-a7b5-bd9dafbe1deb)
+* NULL Operator means Unassigned, Unknown, Unavailable.
+* And while working with the databases, most probably your data will often contain some null values. So in this kind of situation, you may want to perform a search for the null values.
+
+* At this point, you can not perform a search by writing where column name is equal to null.It will return nothing.
+
+* And you should be aware of the null value searches because you may get some unintentional results, especially when you learn the subqueries. Knowing this will be more important.
+
+
+```
+SELECT * FROM employees WHERE commission_pct = NULL;
+SELECT * FROM employees WHERE commission_pct IS NULL;
+SELECT * FROM employees WHERE commission_pct IS NOT NULL;
+```
+
+## Logical Operators (AND, OR, NOT)
+
+![Screenshot (51)](https://github.com/DhrupalCS/Database/assets/138115821/59a8bba9-3f64-4453-aca6-4dc8cb9a1b80)
+* AND
+![Screenshot (52)](https://github.com/DhrupalCS/Database/assets/138115821/9ae39daf-d623-4b4e-b39b-7bcb2ba21d40)
+* OR
+![Screenshot (54)](https://github.com/DhrupalCS/Database/assets/138115821/9687bb50-2228-417f-b6f2-cf35f06dc710)
+* NOT
+![Screenshot (53)](https://github.com/DhrupalCS/Database/assets/138115821/4f11493c-4c21-4c2f-b261-614a2c13af78)
+* NOT operator is used when some specific we don't want. Like we want the data of all emp except with the name Alex. 
+`SELECT * FROM EMPLOYEES WHERE first_name NOT IN ('Alex');
+`
+```
+SELECT * FROM employees WHERE job_id = 'SA_REP' OR salary > 10000;
+SELECT * FROM EMPLOYEES WHERE salary > 10000 AND job_id IN ('SA_MAN', 'SA_REP');
+SELECT * FROM EMPLOYEES WHERE salary > 10000 AND job_id NOT IN ('SA_MAN', 'SA_REP');
+```
+
+## Rules of Precedence  
+
+![Screenshot (55)](https://github.com/DhrupalCS/Database/assets/138115821/35e3bd80-f5a9-49b8-8294-bc33503f1a1d)
+
+![Screenshot (56)](https://github.com/DhrupalCS/Database/assets/138115821/411685a4-4067-4093-b384-c26e866c8013)
+
+```
+SELECT first_name, last_name, job_id, salary FROM employees 
+WHERE (job_id = 'IT_PROG' or job_id = 'ST_CLERK') and salary > 5000;
+
+SELECT first_name, last_name, job_id, salary FROM employees 
+WHERE job_id = 'IT_PROG' or (job_id = 'ST_CLERK' and salary > 5000);
+
+SELECT first_name, last_name, job_id, salary FROM employees 
+WHERE job_id = 'IT_PROG' or job_id = 'ST_CLERK' and salary > 5000;
+
+SELECT first_name, last_name, department_id, salary
+FROM employees
+WHERE salary > 10000 AND department_id = 20 OR department_id = 30;
+
+SELECT first_name, last_name, department_id, salary
+FROM employees
+WHERE salary > 10000 AND (department_id = 20 OR department_id = 30);
+```
+
+## ORDER BY Clause
+
+![Screenshot (58)](https://github.com/DhrupalCS/Database/assets/138115821/d929b171-9819-43d3-bc9a-da91fbd34279)
+
+```
+SELECT * FROM employees;
+SELECT first_name, last_name, salary FROM employees ORDER BY first_name;
+SELECT first_name, last_name, salary FROM employees ORDER BY last_name;
+SELECT first_name, last_name, salary, (10*(salary/5) + 3000) - 100 NEW_SALARY
+FROM employees ORDER BY NEW_SALARY; 
+--> As we added new column of arithmetic operation and column name is new_salary so we can directly write that in order clause
+SELECT first_name, last_name, salary, (10*(salary/5) + 3000) - 100 NEW_SALARY
+FROM employees ORDER BY 1; --> 1 means it'll show 1st column after SELECT written.
+SELECT first_name, last_name, salary, (10*(salary/5) + 3000) - 100 NEW_SALARY
+FROM employees ORDER BY 2;
+SELECT *
+FROM employees ORDER BY 2; --> Second column of the table.
+SELECT *
+FROM employees ORDER BY 5;
+SELECT *
+FROM employees ORDER BY first_name, last_name;
+SELECT *
+FROM employees ORDER BY first_name, job_id, salary;
+```
+
+## ASC and DESC Operators
+
+![Screenshot (59)](https://github.com/DhrupalCS/Database/assets/138115821/cffd9d1f-e046-4406-97e8-1e94451100cf)
+
+```
+select employee_id, first_name, last_name, salary from employees order by first_name;
+select employee_id, first_name, last_name, salary from employees order by first_name asc;
+select employee_id, first_name, last_name, salary from employees order by first_name desc;
+select employee_id, first_name, last_name, salary from employees order by first_name desc, last_name;
+select employee_id, first_name, last_name, salary from employees order by first_name desc, last_name desc;
+select employee_id, first_name, last_name, salary from employees order by first_name desc, salary desc;
+select employee_id, first_name, last_name, salary s from employees order by first_name desc, s desc;
+select employee_id, first_name, last_name, salary s from employees order by 2 desc, s desc;
+select first_name, salary, commission_pct from employees order by commission_pct;
+```
+
+## NULLS FIRST and NULLS LAST Operators
+
+![Screenshot (60)](https://github.com/DhrupalCS/Database/assets/138115821/3a33e84d-a986-44f8-ba30-7f989dda5dab)
+
+```
+select first_name, salary, commission_pct from employees order by commission_pct;
+select first_name, salary, commission_pct from employees order by commission_pct NULLS FIRST;
+select first_name, salary, commission_pct from employees order by commission_pct ASC NULLS FIRST;
+select first_name, salary, commission_pct from employees order by commission_pct DESC;
+select first_name, salary, commission_pct from employees order by commission_pct DESC NULLS LAST;
+```
+
+## ROWNUM & ROWID in SQL
+
+![Screenshot (61)](https://github.com/DhrupalCS/Database/assets/138115821/d906c4de-af1b-4b49-8dc3-496ed377ba43)
+
+```
+SELECT employee_id, first_name, last_name, salary, rowid, rownum from employees;
+SELECT employee_id, first_name, last_name, salary, rowid, rownum from employees where department_id = 60;
+SELECT employee_id, first_name, last_name, salary, rowid, rownum from employees where department_id = 80;
+SELECT employee_id, first_name, last_name, salary, rowid, rownum from employees 
+       WHERE department_id = 80 and rownum <= 5 order by salary desc;
+```
+* Query
+![Screenshot (63)](https://github.com/DhrupalCS/Database/assets/138115821/42261e5e-3068-44af-9b68-26b214bc3a7e)
+* After made changes in query
+![Screenshot (64)](https://github.com/DhrupalCS/Database/assets/138115821/81535877-7a67-42fc-9c18-ce918419ed0a)
+
+
+* Rowid is permanent & rownum is temporary. You can see the below example where it clearly shows the difference. if we change the query, rownum differs but rowid is the same for that particular one.
+
+* However, since the rownum is generated for the returning query results, the rownum of a row can change when the output changes.
+* So where can we use them? As I said before, we can use the rownum pseudocolumn to limit the returning rows for example.
+* Query - If your manager says to create a report of first 10 employees whose salary is more than 45000.
+`select first_name, salary, rowid, rownum from employee where salary > 45000;`
+
+![Screenshot (66)](https://github.com/DhrupalCS/Database/assets/138115821/10475987-9455-4645-b930-c1817b6b5173)
+
+`select first_name, salary, rowid, rownum from employee where salary > 45000 and rownum <=10;`
+![Screenshot (65)](https://github.com/DhrupalCS/Database/assets/138115821/bd83df54-bc96-4324-ad0a-135d961f1ab1)
+
+* Another query, if manager wants the top 5 name of employee who earns more with department id = 2.
+* So first I check the employee who is in deptid = 2.
+![Screenshot (68)](https://github.com/DhrupalCS/Database/assets/138115821/22ec526e-75e1-450c-84ce-737764bea39f)
+* Then I applied the top 5 with high salary
+
+![Screenshot (69)](https://github.com/DhrupalCS/Database/assets/138115821/328c7bda-577b-4089-adce-a2b57e7ee488)
+* As you can see and match both queries, in second one the highest salary shown is 92000 but in first query we can see that it has more highest salary than 92000. as you can check 7. Cynthia with 118000 salary.
+
+* It happened coz it is considering rownum first then others so for that :- we need to use parenthesis. Above query is called subquery.
+
+![Screenshot (70)](https://github.com/DhrupalCS/Database/assets/138115821/a5506e7c-ad61-49e9-834a-187a7a4a036e)
+
+## FETCH Clause
+![Screenshot (62)](https://github.com/DhrupalCS/Database/assets/138115821/87ee214f-6659-4018-b49e-e61baad410c6)
+
+* If we want top 6 employee list who is having highest salary
+![Screenshot (71)](https://github.com/DhrupalCS/Database/assets/138115821/b612b285-f42b-4de0-ad5a-c08d7ef9fe20)
+
+* Above is the list of all employees with highest salary. So from this we only need top 6. But the first name - Pamela is a manager so we don't need that. we need 5 excluding manager for that we need to use fetch.
+
+```
+1. select first_name, salary 
+from employee 
+order by salary desc nulls last
+offset 1 row fetch first 6 rows only; --> if exclude 5 rows then offset 5 row
+```
+![Screenshot (73)](https://github.com/DhrupalCS/Database/assets/138115821/4bfef3c7-f42e-4943-b0ed-1f3915fddcf1)
+* As you can see, we got top 6 excluding pamela.
+* If we use WITH TIES IN PLACE OF ONLY then
+```
+2. select first_name, salary 
+from employee 
+order by salary desc nulls last
+offset 1 row fetch first 6 rows with ties;
+```
+![Screenshot (74)](https://github.com/DhrupalCS/Database/assets/138115821/b8b5379f-3d7c-4508-a36d-739261268bf2)
+* Check both the queries1 and 2. See the difference. In ONLY it'll show total 6 values & in WITH TIES it'll show the last same salary of all emp.
+
+```
+SELECT first_name, last_name, salary FROM employees 
+ORDER BY salary DESC
+OFFSET 1 ROW FETCH FIRST 10 ROWS ONLY;
+
+SELECT first_name, last_name, salary FROM employees 
+ORDER BY salary DESC
+OFFSET 1 ROW FETCH FIRST 10 ROWS WITH TIES;
+
+SELECT first_name, last_name, salary FROM employees 
+OFFSET 1 ROW FETCH FIRST 10 ROWS WITH TIES;
+
+SELECT first_name, last_name, salary FROM employees
+ORDER BY salary DESC
+FETCH FIRST 10 ROWS WITH TIES;
+
+SELECT first_name, last_name, salary FROM employees
+ORDER BY salary DESC
+OFFSET 5 ROW;
+
+SELECT first_name, last_name, salary FROM employees 
+ORDER BY salary DESC
+OFFSET 1 ROWS FETCH FIRST 10 ROWS WITH TIES;
+
+SELECT first_name, last_name, salary FROM employees 
+ORDER BY salary DESC
+OFFSET 1 ROWS FETCH FIRST 10 ROWS WITH TIES;
+```
+> #  Substitution Variable
+## What is  Substitution Variable?
+
+![Screenshot (75)](https://github.com/DhrupalCS/Database/assets/138115821/af6f8029-7ff2-450b-95d8-28a4850c3100)
+
+* It is used when we want to check multiple times. EG:- I want to check the values department wise. So query would be 
+`select first_name, last_name, department_id from employee where department_id=30;
+`
+* And so on for other dept id like 40, 50 and etc. But for that , everytime we need to make changes in query. To make work easy we can use substitution variable.
+`select first_name, last_name, department_id from employee where department_id=&deptno;
+`
+![Screenshot (76)](https://github.com/DhrupalCS/Database/assets/138115821/ed86d2e8-c729-4c7a-ad5f-cea73928ed37)
+
+```
+SELECT employee_id, first_name, last_name, department_id
+FROM employees WHERE department_id = 30;
+
+SELECT employee_id, first_name, last_name, department_id
+FROM employees WHERE department_id = &department_no;
+
+SELECT employee_id, first_name, last_name, department_id
+FROM employees WHERE first_name = '&name';  --> to be written in single quoted
+
+SELECT employee_id, first_name, last_name, department_id
+FROM employees WHERE first_name = &name; --> if not written in single quoted then, the value of dialog box to be quoted.
+
+SELECT employee_id, first_name, last_name, &column_name
+FROM &table_name  --> Can mention any table
+WHERE &condition --> any condition like salary >1000
+ORDER BY &order_by_clause;
+```
+
+## Double Ampersand (&&) and DEFINE & UNDEFINE Commands
+
+![Screenshot (77)](https://github.com/DhrupalCS/Database/assets/138115821/ffa422ed-0ae5-4eab-94d5-bcca144bb07f)
+
+```
+SELECT employee_id, first_name, last_name, salary
+FROM employees 
+WHERE salary BETWEEN &sal AND &sal + 1000; -->
+
+SELECT employee_id, first_name, last_name, salary
+FROM employees 
+WHERE salary BETWEEN &&sal AND &sal + 1000; 
+```
+* Difference between &sal AND &sal ----- &&sal AND &sal.
+* &sal - is a substitution variable as we saw in previous topic.
+* But when we want to use same again more then 1 time, so we write &sal AND &sal. So it'll ask 2 times dialog box coz that variable doesn't store the value.
+* To make it simple, if we write &&sal AND &sal, then it'll ask once and consider that value for other same variable and store it.
+* Since we used a substitution variable with the double ampersand, this value will be stored throghout your session.
+```
+EG:- select &&columname from employee order by &columname; --> run query and mention column name **Departmentid**
+     select furst_name, &&columnname from employee where salary >1000 order by &columname; --> run query - now in this it won't ask for columname coz the value is already stored when I ran above query.
+```
+
+```
+SELECT employee_id, first_name, last_name, &&column_name 
+FROM employees
+ORDER BY &column_name;
+
+SELECT &&column_name 
+FROM employees
+GROUP BY &column_name
+ORDER BY &column_name;
+```
+* As I said, once we run and put value, it'll store still the session runs. What if we want to change the value? We need to disconnect the database and connect again.
+* To make it simple, we'll use define keyword.
+
+```
+Define sal = 1000;
+select &salary, first_name from employee;
+run query = if wont show dialog box and shows where sal is 1000
+undefine sal;
+and then run that query again then it'll show dialog.
+```
+```
+DEFINE emp_num = 100;
+SELECT * FROM employees WHERE employee_id = &emp_num;
+DEFINE emp_num = 200;
+DEFINE column_name = 'first_name';
+UNDEFINE emp_num;
+DEFINE;
+DEFINE column_name;
+UNDEF column_name;
+DEF column_name;
+```
+ * you can use DEF and UNDEF instead of DEFINE and UNDEFINE commandsvlike the DESC instead of DESCRIBE command.
