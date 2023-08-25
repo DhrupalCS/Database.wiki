@@ -1541,13 +1541,14 @@ Syntax- LENGTH(string)
 Example- LENGTH('Sql Course')
 Result- 10
 ```
+`SELECT first_name, SUBSTR(first_name,3,6), SUBSTR(first_name,3), last_name, LENGTH(last_name) FROM employees;`
 
-
-
-
-
-
-
+* **Concat Function**
+```
+Syntax- CONCAT(string1, string2)
+Example- CONCAT('Sql', 'Course')
+Result- SqlCourse
+```
 ```
 SELECT first_name, SUBSTR(first_name,3,6), SUBSTR(first_name,3),
     last_name, LENGTH(last_name)
@@ -1558,17 +1559,55 @@ SELECT CONCAT(CONCAT(first_name,last_name),employee_id)
     FROM employees;
 SELECT first_name || last_name || employee_id
     FROM employees;
-SELECT INSTR('I am learning how to use functions in Oracle', 'o', 17, 3) FROM dual; 
-SELECT INSTR('I am learning how to use functions in Oracle', 'o', 1, 3) FROM dual;
-SELECT INSTR('I am learning how to use functions in Oracle', 'o', -1, 3) FROM dual;
+```
+
+## Character Functions - Character Manipulation Functions Part 2 (INSTR Function)
+* **Concat Function**
+```
+Syntax- INSTR(string, substring[,position, occurrence])
+Example- CONCAT('Sql Course', 'o')
+Result- 6
+```
+
+```
+SELECT INSTR('I am learning how to use functions in Oracle', 'o') FROM dual; -->Find first 'o'=16
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', 17) FROM dual; -->find first 'o' & checks from 17th letter = 20
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', 17, 3) FROM dual; --> finds the 3rd 'o' and will count from 17th letter  = no 3rd 'o' after 17th.
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', 1, 3) FROM dual; --> find 3rd 'o' and start search from first = 32
+SELECT INSTR('I am learning how to use functions in Oracle', 'o', -1, 3) FROM dual; --> =16
+--> -1 means starts finding from backward. So if we count 'o' from backward 'TO'. This 'o' is 3rd from backward.
+But we'll count that from first like I=1, space=1, a=3, m=4 and etc. So that 'TO' 'o' is 16.
 SELECT INSTR('I am learning how to use functions in Oracle', 'o', -1, 1) FROM dual;
 SELECT INSTR('I am learning how to use functions in Oracle', 'in', -1, 1) FROM dual;
 SELECT INSTR('I am learning how to use functions in Oracle', 'in', 1, 1) FROM dual;
 SELECT first_name,INSTR(first_name,'a') from employees;
+```
 
+## Character Functions - Part 3 (TRIM, LTRIM, RTRIM Functions)
+* **TRIM Function**
+```
+Syntax- TRIM([[Leading|Trailing|BOTH] trim_charactor FROM] string)
+Example- Trim('   Sql Course   ')
+Result- Sql Course
+```
+* The trim function removes all the spaces before and after the string, which means if the trim function encounters any character, that's not a space character from both sides, then it stops removing the spaces. So the spaces in the middle of the stacks were not removed. It only removed the spaces before and after the string.
+
+* If you specify a **trim** character and the keyword **from** it will delete all the occurrences of the specified character from both sides.
+
+* If you type in the keyword **leading** before the **trim** character, which is the character we want to remove, it will remove that character from the beginning.
+
+* But if you write the keyword **trailing**, unlike leading the **trim** function will remove that character from the end of that string.
+
+* You can write **both** as well. It will have the same result with not writing anything.
+
+
+```
 SELECT TRIM ('     My Name is Adam   ') trm from dual;
 SELECT TRIM (' ' FROM '     My Name is Adam   ') trm from dual;
+--> FROM keyword- We quoted space before FROM so means remove all space from both sides.
 SELECT TRIM (BOTH ' ' FROM '     My Name is Adam   ') trm from dual;
+-->So writing both and not writing anything are the same.
+Writing both is just for semantic clarity or increasing your code readability so you don't have to write it.
 SELECT TRIM (LEADING ' ' FROM '     My Name is Adam   ') trm from dual;
 SELECT TRIM (TRAILING ' ' FROM '     My Name is Adam   ') trm from dual;
 SELECT TRIM (TRAILING 'm' FROM '     my Name is Adam   ') trm from dual;
@@ -1580,7 +1619,8 @@ SELECT TRIM ('m' FROM 'my Name is Adam') trm from dual;
 SELECT TRIM ('m' FROM 'my Name is Ada') trm from dual;
 SELECT TRIM (TRAILING 'm' FROM 'my Name is Ada') trm from dual;
 SELECT TRIM (TRAILING 'my' FROM 'my Name is Ada') trm from dual;
-
+```
+```
 SELECT RTRIM ('  my Name is Adam  ') trm from dual;
 SELECT LTRIM ('  my Name is Adam  ') trm from dual;
 SELECT LTRIM ('  my Name is Adam  ', 'my') trm from dual;
@@ -1589,7 +1629,8 @@ SELECT RTRIM ('my Name is Adam', 'my') trm from dual;
 SELECT RTRIM ('my Name is Adammmm', 'my') trm from dual;
 SELECT LTRIM ('www.mywebsite.com', 'w.') trm from dual;
 SELECT LTRIM ('234234217www.mywebsite.com', '0123456789') trm from dual;
-
+```
+```
 select first_name, replace(first_name,'a') rpl from employees;
 select first_name, replace(first_name,'a','-') rpl from employees;
 select first_name, replace(first_name,'le','-') rpl from employees;
