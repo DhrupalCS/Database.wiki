@@ -1605,30 +1605,71 @@ Result- Sql Course
 SELECT TRIM ('     My Name is Adam   ') trm from dual;
 SELECT TRIM (' ' FROM '     My Name is Adam   ') trm from dual;
 --> FROM keyword- We quoted space before FROM so means remove all space from both sides.
+
 SELECT TRIM (BOTH ' ' FROM '     My Name is Adam   ') trm from dual;
--->So writing both and not writing anything are the same.
+--> So writing both and not writing anything are the same.
 Writing both is just for semantic clarity or increasing your code readability so you don't have to write it.
+
 SELECT TRIM (LEADING ' ' FROM '     My Name is Adam   ') trm from dual;
+--> So what if I want to remove the spaces only from the beginning?
+In this case, I delete the keyword **BOTH** from here & write **LEADING**.
+
 SELECT TRIM (TRAILING ' ' FROM '     My Name is Adam   ') trm from dual;
+-->So what if I want to remove only the spaces after the text?
+In this case I delete the **LEADING** keyword and write **TRAILING** instead.
+
 SELECT TRIM (TRAILING 'm' FROM '     my Name is Adam   ') trm from dual;
+-->This 'm' means it wants to remove m from last but as last letter is space so it'll consider space so won't remove 'm'
+Do not forget that the space character is just like any other character in Oracle.
+
 SELECT TRIM (TRAILING 'm' FROM 'my Name is Adam') trm from dual;
+--> Now there is no space at last so it'll consider 'm' as last and will remove 'm'. - Output - my Name is Ada
+
 SELECT TRIM (TRAILING 'm' FROM 'my Name is Adammmmm') trm from dual;
+--> It'll remove all 'm' from last as it work for space like removing all space - Output - my Name is Ada
+
 SELECT TRIM (LEADING 'm' FROM 'my Name is Adam') trm from dual;
+--> It'll remove from first
+
 SELECT TRIM (BOTH 'm' FROM 'my Name is Adam') trm from dual;
+--> It'll remove from both sides.
+
 SELECT TRIM ('m' FROM 'my Name is Adam') trm from dual;
+--> It'll remove from both sides. BOTH keyword doesn't matter. It's just for the readability.
+
 SELECT TRIM ('m' FROM 'my Name is Ada') trm from dual;
 SELECT TRIM (TRAILING 'm' FROM 'my Name is Ada') trm from dual;
+
 SELECT TRIM (TRAILING 'my' FROM 'my Name is Ada') trm from dual;
+--> I'll show error as more than 1 character is not allowed.
 ```
+
+* **LTRIM Function**
+```
+Syntax- LTRIM(string, [trim_string])
+Example- LTrim('   Sql Course   ')
+Result- Sql Course
+```
+
+* **RTRIM Function**
+```
+Syntax- RTRIM(string, [trim_string])
+Example- RTrim('   Sql Course   ')
+Result-    Sql Course  --> ending space removed so starting space is there.
+```
+* But notice that this time we can write a trim string here. It does not have to be a single character as in the trim function. So this is quite important. That means you can write multiple characters here to remove them. And if you don't specify the trim string here, it removes the space characters from the beginning by default.
+
 ```
 SELECT RTRIM ('  my Name is Adam  ') trm from dual;
 SELECT LTRIM ('  my Name is Adam  ') trm from dual;
 SELECT LTRIM ('  my Name is Adam  ', 'my') trm from dual;
-SELECT LTRIM ('my Name is Adam', 'my') trm from dual;
-SELECT RTRIM ('my Name is Adam', 'my') trm from dual;
-SELECT RTRIM ('my Name is Adammmm', 'my') trm from dual;
-SELECT LTRIM ('www.mywebsite.com', 'w.') trm from dual;
-SELECT LTRIM ('234234217www.mywebsite.com', '0123456789') trm from dual;
+SELECT LTRIM ('my Name is Adam', 'my') trm from dual; --> Remove 'my'
+SELECT RTRIM ('my Name is Adam', 'my') trm from dual; --> Remove 'm' from last
+SELECT RTRIM ('my Name is Adammmm', 'my') trm from dual; --> Remove all 'm' from last
+SELECT LTRIM ('www.mywebsite.com', 'w.') trm from dual; --> Remove www.
+SELECT LTRIM ('234234217www.mywebsite.com', '0123456789') trm from dual; --> remove all number from starting
+
+SELECT rtrim(ltrim('www.website.com','w'), '.com') Trimmed Text from dual. --> remove www. & .com --> This is called a Nested Function.
 ```
 ```
 select first_name, replace(first_name,'a') rpl from employees;
