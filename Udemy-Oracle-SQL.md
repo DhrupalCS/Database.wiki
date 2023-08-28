@@ -1671,16 +1671,81 @@ SELECT LTRIM ('234234217www.mywebsite.com', '0123456789') trm from dual; --> rem
 
 SELECT rtrim(ltrim('www.website.com','w'), '.com') Trimmed Text from dual. --> remove www. & .com --> This is called a Nested Function.
 ```
-```
-select first_name, replace(first_name,'a') rpl from employees;
-select first_name, replace(first_name,'a','-') rpl from employees;
-select first_name, replace(first_name,'le','-') rpl from employees;
-select first_name, replace(first_name,'und','-') rpl from employees;
 
+## Character Functions - Part 4 (REPLACE, LPAD, RPAD Functions)
+
+* **REPLACE Function**
+```
+Syntax- REPLACE(string, string_to_replace[,replacement_string])
+Example- REPLACE('Sql Course','s','*')
+Result- Sql Cour*e
+```
+
+```
+select first_name, replace(first_name,'a') rpl from employees; --> Removes all 'a'.
+select first_name, replace(first_name,'a','-') rpl from employees; --> 'a' will replace by '-'
+
+select first_name, replace(first_name,'le','-') rpl from employees; 
+--> it'll find 'exact 'le' and replace. It won't work like TRIM - like if finds 'l' or 'e'. Wants exact match.
+
+select first_name, replace(first_name,'und','-') rpl from employees;
+```
+
+* **LPAD Function**
+```
+Syntax- LPAD(string,target_length,padding expression)  --> Left Pad
+Example- LPAD('Sql',10,'-')
+Result- -------Sql
+```
+
+* **RPAD Function**
+```
+Syntax- RPAD(string,target_length,padding expression)  --> Right Pad
+Example- RPAD('Sql',10,'-')
+Result- Sql-------
+```
+```
 select first_name, LPAD(first_name,10,'*') pad from employees;
+--> We want total 10 character string. It'll check the no. of letter in first name and if it is less then 10. 
+--> EG- Dhrupal - 7 letters and we want 10. It is LPAD so it;ll add '*' in remaining one-
+--> Output = ---Dhrupal
+
 select first_name, RPAD(first_name,10,'*') pad from employees;
 select first_name, RPAD(first_name,6,'*') pad from employees;
+--> where there is less than 6, it'll add '*' but where there is more than 6 , it'll show only 6.
+--> EG- Dhrupal Output= Dhrupa
+
 select first_name, LPAD(first_name,6,'*') pad from employees;
 select first_name, LPAD('My name is ',20,'-') pad from employees;
 select first_name, LPAD('My name is '||last_name ,20,'-') pad from employees;
+```
+
+> # Numeric Functions
+![Screenshot (89)](https://github.com/DhrupalCS/Database/assets/138115821/3eb4a63e-4377-4251-b496-c9c53753d63a) 
+![Screenshot (90)](https://github.com/DhrupalCS/Database/assets/138115821/29608ca2-fd39-402f-aef3-9ae616a88c81)
+![Screenshot (91)](https://github.com/DhrupalCS/Database/assets/138115821/39ca802b-dd0f-452b-9b7e-ac820fd3adb9)
+![Screenshot (92)](https://github.com/DhrupalCS/Database/assets/138115821/3bd3a5ce-b8a5-4650-bd44-2e0b2be43018)
+![Screenshot (93)](https://github.com/DhrupalCS/Database/assets/138115821/8f952311-3925-4d5f-be01-66a0e7db7df8)
+
+```
+SELECT round(12.136) FROM dual; --> Output - 12. coz second parameter is not specified.
+You see that the result is 12 because as I've mentioned, if you don't specify the second parameter,
+in other words, a precision number, it rounds up to the whole number by checking only the first precision.
+So since it is less than five after decimal, it rounds down to 12.
+
+SELECT round(12.536) FROM dual; --> Output - 13
+SELECT round(12.536,2) FROM dual;--> Output - 12.54
+SELECT TRUNC(12.536,2) FROM dual;--> Output - 12.53 --> the trunk simply deletes the rest of the given precision.
+SELECT ceil(12.536) FROM dual; -->it rounds up to the nearest greatest whole number. 12.536 = 13, -12.536 = 11
+SELECT ceil(12.001) FROM dual;
+ --> Output -  13. If it is more than 12 then it'll consider next number. 12.01,12.001,12.056 - all are 13.
+SELECT ceil(12.999) FROM dual; --> Output - 13
+SELECT ceil(12) FROM dual; --> Output - 12
+SELECT floor(12.12) FROM dual; --> the closest lower integer number than the actual number. Output - 12
+SELECT floor(12.99) FROM dual; --> Output - 12
+
+MOD(m,n); m=Dividend, n=Divisor
+SELECT MOD(8, 5) FROM dual;
+SELECT MOD(8, 2) FROM dual;
+SELECT MOD(1800, 70) FROM dual;
 ```
