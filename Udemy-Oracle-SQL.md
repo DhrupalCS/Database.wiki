@@ -1744,8 +1744,46 @@ SELECT ceil(12) FROM dual; --> Output - 12
 SELECT floor(12.12) FROM dual; --> the closest lower integer number than the actual number. Output - 12
 SELECT floor(12.99) FROM dual; --> Output - 12
 
-MOD(m,n); m=Dividend, n=Divisor
-SELECT MOD(8, 5) FROM dual;
-SELECT MOD(8, 2) FROM dual;
-SELECT MOD(1800, 70) FROM dual;
+MOD(m,n); m=Dividend, n=Divisor --> Reminder
+SELECT MOD(8, 5) FROM dual; --> Output = 3. 5*1=5, 8-5=3
+SELECT MOD(8, 2) FROM dual; --> Output = 0. 2*4=8, 8-2=0
+SELECT MOD(1800, 70) FROM dual; --> Output = 50. 70*20=140, 180-140=40, 70*5=350, 400-350=50
 ```
+
+## Nested Functions
+
+![Screenshot (94)](https://github.com/DhrupalCS/Database/assets/138115821/ff569b6a-c837-40e1-bf1b-85d87c7725a5)
+
+* So here nesting means you can use the output of a function as the input for another function.
+* And the nested functions are evaluated starting from the innermost function and executed one by one toward to the outermost one.
+* I mean, the innermost function is executed first. The result of the innermost function becomes the input for the outer function. And this goes on like that until it reaches to the outermost function.
+
+
+```
+SELECT SUBSTR('John Smith', INSTR('John Smith', ' ')+1,LENGTH('John Smith')) output 
+FROM dual; --> Output - Smith. When we want to only fetch surname
+
+SELECT SUBSTR('John Smith', INSTR('John Smith', ' ')+1) output 
+FROM dual; --> Output - Smith. Same result as above
+
+SELECT first_name|| ' ' || last_name full_name, 
+SUBSTR(first_name|| ' ' || last_name, 
+              INSTR(first_name|| ' ' || last_name, ' ')+1) output 
+FROM employees;
+ --> Output - Last name. 
+INSTR(first_name|| ' ' || last_name,** ' '**)+1)- this bolded space is for after when to start so after that space last name is starting.
+
+SELECT first_name|| ' ' || last_name full_name, 
+SUBSTR(concat(concat(first_name,' '),last_name), 
+              INSTR(first_name|| ' ' || last_name, ' ')+1) output 
+FROM employees;
+```
+
+##  Date Values & Date Formats in Oracle
+
+![Screenshot (95)](https://github.com/DhrupalCS/Database/assets/138115821/d5eb3a05-952d-41bf-9cc1-1a232875c3bf)
+
+* In fact, the Oracle database doesn't store a date. Instead, it records a date time.
+* To check the date format, in SQL Developer - tools - Preferences - Database - NLS. You can change the format from it as you want.
+
+![Screenshot (96)](https://github.com/DhrupalCS/Database/assets/138115821/46d59ee6-fc13-45bc-a8b8-9b0e68f38831)
