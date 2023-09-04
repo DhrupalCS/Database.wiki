@@ -1736,6 +1736,11 @@ So since it is less than five after decimal, it rounds down to 12.
 SELECT round(12.536) FROM dual; --> Output - 13
 SELECT round(12.536,2) FROM dual;--> Output - 12.54
 SELECT TRUNC(12.536,2) FROM dual;--> Output - 12.53 --> the trunk simply deletes the rest of the given precision.
+SELECT ROUND(45.953, -1), TRUNC(45.936, 2) FROM dual; -->Output - 50,45.93
+SELECT ROUND(55.953, -1), TRUNC(55.953, -1) FROM dual; -->Output - 60,50
+SELECT ROUND(45.953, -1), TRUNC(45.936, 2) FROM dual; -->Output - 50,45.93
+SELECT ROUND(44.933, -1), TRUNC(44.936, -1) FROM dual; --> Output - 40,40
+
 SELECT ceil(12.536) FROM dual; -->it rounds up to the nearest greatest whole number. 12.536 = 13, -12.536 = 11
 SELECT ceil(12.001) FROM dual;
  --> Output -  13. If it is more than 12 then it'll consider next number. 12.01,12.001,12.056 - all are 13.
@@ -1785,5 +1790,218 @@ FROM employees;
 
 * In fact, the Oracle database doesn't store a date. Instead, it records a date time.
 * To check the date format, in SQL Developer - tools - Preferences - Database - NLS. You can change the format from it as you want.
+* DD-MM-RR fmHH12:fmMI:SSXFF AM TZR = DD=Day, MM=Mon, RR=year, HH=Hour, 12/24=Hours Format, MI=Min, SS=Sec, X= Seperator - It shows how you separate the fractional seconds. It can be a dot sign or a comma, etcetera. It's local to your country. F=F is the fractional seconds. It shows more detailed second values as a fraction like a decimal number. You know, if you do not write h h 24 you need to write am or PM here to show that it is morning or afternoon. TZR=Time Zone region. These elements are called format models and you will see all these and more format models in detail.
 
 ![Screenshot (96)](https://github.com/DhrupalCS/Database/assets/138115821/46d59ee6-fc13-45bc-a8b8-9b0e68f38831)
+
+* DATE - It is the most commonly used and the standard date type in Oracle. It's those year, month, day as well as hour, minute and second. Yes. Even though it's called date. Bear in mind that it stores the time components. I mean, hours, minutes and seconds as well. This is a good thing to remember.
+* TIMESTAMP - The timestamp data type is an extension of the date data type. This data type also stores year, month, day, hour, minute and second. But in addition to all these, it also stores the fractional seconds, which are not stored by the date data type.
+* TIMESTAMP WITH TIME ZONE - As the name implies, this data type stores both timestamp as well as time zone data.The main feature of this data 
+ type indicates the time zone values like plus to minus eight, etcetera.
+* TIMESTAMP WITH LOCAL TIME ZONE - This data type is similar to timestamp with time zone, but the previous time zone shows the database time zone unlike this one. This data type doesn't show the time zone of where your database is. When a time zone is stored in the database, they both save the database time zone. So this data is stored by being normalized to the database time zone. And it converts this value into the local time zone of the location where the user performs a query. I mean, not the time zone of where the database is.
+
+## Date Functions & Arithmetic Operations on Dates
+
+![Screenshot (98)](https://github.com/DhrupalCS/Database/assets/138115821/e1dd3057-97a0-4159-bf02-df83136bd4bc)
+
+* SYSDATE - If you are in one country and operating system, which the database is installed is in a different country. When you call the state function, it returns the operating system state and time, not the time and date where you are. Actually, I'd say that this is the most commonly used date function. However, the rest is also very important, depending on your needs.
+* CURRENT_DATE - For example, assume that you are in the UK but your database is located in the US. When you call the sea state function, it will return the date and time of the United States since your system resides in the US. But if you call the current date function, unlike the date because you are logged in from the UK, it will return the current date and time of the United Kingdom this time. Please note that this can also be a tricky question in the certification exams or job interviews.
+* SESSIONTIMEZONE - This might be helpful to know, especially if you perform lots of operations with dates and work on databases in different time zones. So if you call the session time zone function, it will display which time zone your session is in.
+* SYSTIMESTAMP - It also shows the fractional seconds and the timezone as well. I mean, it actually returns a timestamp with time zone value that represents the system date and time, including fractional seconds and time zone. The important thing to remember is that it returns the date and time of the system where your database is installed, not your local time. So if you are accessing a database in a different time zone, it will return the time and time zone of the place where the database is stored, not your local time zone. For example, if your database is in London but you are in New York, the time stamp will return a time that is five hours ahead of your time. It basically takes into account the different time zones.
+* CURRENT_TIMESTAMP - It returns the current date and time of the user's session or where the user has logged in from. It is similar to the current date function that it returns the date and time of your session instead of the database. It is also similar to the C's time stamp function because it returns the fractional seconds. The returning data type of this function is a timestamp with time zone, which includes dates, time, fractional seconds, or in other words, milliseconds and a time zone.
+
+* Here's an important tip that you should know. If there is a word current in the name of a function, that means my session or your session or a user's session. But if the function name includes the word SES, which stands for system, as you know, it means the date and time of the system where the database is installed. Now let's see how we can use these functions with an SQL query. As you can see, we use them just like we use a column. If you noticed, these functions do not take in an arguments. We just call them by their names and they return the related values to us.
+
+![Screenshot (98)](https://github.com/DhrupalCS/Database/assets/138115821/1b15bb88-892c-491d-9619-25a4bf967b93)
+
+
+```
+SELECT sysdate FROM dual;
+SELECT sysdate, current_date, sessiontimezone, systimestamp, current_timestamp 
+FROM dual;
+SELECT sysdate FROM dual;
+SELECT sysdate, sysdate + 4 FROM dual;
+SELECT sysdate, sysdate - 4 FROM dual;
+SELECT sysdate, sysdate + 1/24 FROM dual; --> to work with hours
+Go to tools change format to HH24:MI:SS
+SELECT sysdate, sysdate + 1/(24*60) FROM dual; --> to work with minutes
+SELECT employee_id, hire_date,sysdate FROM employees;
+SELECT employee_id, hire_date,sysdate, sysdate-hire_date worked_in_days
+FROM employees;
+SELECT employee_id, hire_date,sysdate,trunc(sysdate-hire_date) worked_in_days 
+FROM employees;
+SELECT employee_id, hire_date,sysdate,trunc((sysdate-hire_date)/365) worked_in_years 
+FROM employees
+ORDER BY worked_in_years DESC;
+```
+
+## Date Manipulation Functions in SQL
+
+![Screenshot (99)](https://github.com/DhrupalCS/Database/assets/138115821/472dca5c-d4d0-4718-b045-8c4619452bf1)
+
+```
+SELECT sysdate, add_months(sysdate,2) FROM dual;
+SELECT sysdate, add_months(sysdate,-2) FROM dual;
+SELECT sysdate, add_months(sysdate,30) FROM dual;
+SELECT sysdate, add_months('12-JUL-21',30) FROM dual;--> It'll also work if I write ('12JUL21',30)
+SELECT employee_id, hire_date, 
+    trunc(hire_date,'MONTH') truncated_result, round(hire_date,'MONTH') rounded_result
+FROM employees;
+SELECT employee_id, hire_date, 
+    trunc(hire_date,'YEAR') truncated_result, round(hire_date,'YEAR') rounded_result
+FROM employees;	
+SELECT extract(year from sysdate) extracted_result FROM dual;
+SELECT extract(month from sysdate) extracted_result FROM dual;
+SELECT extract(day from sysdate) extracted_result FROM dual;
+SELECT next_day(sysdate,'SUNDAY') next_day_result FROM dual;
+SELECT last_day(sysdate) last_day_result FROM dual;
+SELECT last_day('04-JUL-20') last_day_result FROM dual;
+```
+
+
+> # Conversion Functions
+
+![Screenshot (100)](https://github.com/DhrupalCS/Database/assets/138115821/842094b7-9556-4d47-ada9-ce65e63643db)
+
+
+![Screenshot (101)](https://github.com/DhrupalCS/Database/assets/138115821/d84b12ab-33a1-4f41-b9fe-1ce56b5b38f9)
+
+```
+--Implicit Conversion FROM a VARCHAR2 value TO a "NUMBER" value.
+SELECT * FROM EMPLOYEES WHERE salary > '5000';
+
+--Implicit Conversion FROM a VARCHAR2 value TO a "DATE" value. 
+SELECT * FROM EMPLOYEES WHERE HIRE_DATE = '17-JUN-03';
+
+--Implicit Conversion FROM a NUMBER value TO a VARCHAR2 value. 
+SELECT DEPARTMENT_ID || DEPARTMENT_NAME FROM DEPARTMENTS;
+
+--Implicit Conversion FROM a DATE value TO a VARCHAR2 value. 
+SELECT FIRST_NAME || SYSDATE FROM EMPLOYEES;
+```
+
+![Screenshot (102)](https://github.com/DhrupalCS/Database/assets/138115821/c8836f03-bec8-4748-8dcf-689f66dfb113)
+
+* This conversion is done by typing some code, not automatically. So this is why we call them explicit conversions. It means they need to be written by us.
+
+## TO_CHAR, TO_DATE, TO_NUMBER Functions (Part 1)
+
+![Screenshot (103)](https://github.com/DhrupalCS/Database/assets/138115821/8570e790-7705-4282-92a0-578c57be3110)
+
+* nls_parameter is optional.
+
+![Screenshot (104)](https://github.com/DhrupalCS/Database/assets/138115821/9d828b92-9cbf-4c2d-9f86-a6d0e3a38c8d)
+
+```
+SELECT first_name, hire_date FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'YYYY') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'YY') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'RR') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'YEAR') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'MM') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'MM-YYYY') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'MON-YYYY') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'MON-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'mon-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Mon-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'MONTH-yyyy') "Formatted Date" FROM employees; --> Output - JULY 2023
+SELECT first_name, hire_date, to_char(hire_date,'Month-yyyy') "Formatted Date" FROM employees; --> Output - July 2023
+SELECT first_name, hire_date, to_char(hire_date,'DD-Month-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'DY-Month-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Dy-Month-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Day-Month-yyyy') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Dy-Month-yyyy HH12') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Dy-Month-yyyy HH24') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Dy-Month-yyyy HH24:MI') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'Dy-Month-yyyy HH24:MI:SS') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(sysdate,'Dy-Month-yyyy HH24:MI:SS') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'DDTH-Month-yyyy HH24:MI:SS') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'DDTH-MMTH-yyyy HH24:MI:SS') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'DDSP-MMTH-yyyy HH24:MI:SS') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'DDSPTH-MMTH-yyyy HH24:MI:SS') "Formatted Date" FROM employees;
+SELECT first_name, hire_date, to_char(hire_date,'DDTHSP-MMTH-yyyy HH24:MI:SS') "Formatted Date" FROM employees;``
+```
+
+## TO_CHAR, TO_DATE, TO_NUMBER Functions (Part 2)
+
+![Screenshot (105)](https://github.com/DhrupalCS/Database/assets/138115821/1bdeac63-1aa6-4deb-a96b-2235874182e5)
+
+```
+SELECT salary*commission_pct*100 "Original", 
+       TO_CHAR(salary*commission_pct*100, '$999,999.00') "Formatted Version"
+FROM employees WHERE commission_pct IS NOT NULL;
+
+SELECT salary*commission_pct*100 "Original", 
+       TO_CHAR(salary*commission_pct*100, 'L999,999.00') "Formatted Version"
+FROM employees WHERE commission_pct IS NOT NULL;--> Output - L shows the local currency
+To change the local territory - tools - preferences-database-nls-territory
+
+SELECT salary*commission_pct*100 "Original", 
+       TO_CHAR(salary*commission_pct*100, '$099,999.00') "Formatted Version"
+FROM employees WHERE commission_pct IS NOT NULL;
+
+SELECT salary*commission_pct*100 "Original", 
+       TO_CHAR(salary*commission_pct*100, '$009,999.00') "Formatted Version"
+FROM employees WHERE commission_pct IS NOT NULL;
+```
+
+![Screenshot (106)](https://github.com/DhrupalCS/Database/assets/138115821/df06f695-f296-4105-9479-37c07764f8d2)
+
+```
+SELECT to_number('$5,322.33', '$99,999.00') formatted_number FROM dual;--> $5,322.33 - $99,999.00--> Format should be same
+not like- 5,322 - $9,999.00-->Dollar should be there
+not like- $5,322 - $999.00 ---> Atleast 4 numbers as in 5,322.
+```
+
+![Screenshot (107)](https://github.com/DhrupalCS/Database/assets/138115821/fd3e1c6f-36df-4bda-9705-e4d2634cae25)
+
+## Null-Related (NVL, NVL2, NULLIF, COALESCE) Functions
+
+
+![Screenshot (108)](https://github.com/DhrupalCS/Database/assets/138115821/455541d7-10f8-4270-a1b7-52ea33cb24e4)
+
+* As you know from the previous lessons, performing some operations with the null values may result in getting null values or nothing as the result. This looks weird, especially in some reports or applications. So to avoid this situation, you need to handle the null values. That's where the Nvl function comes into play.
+
+```
+SELECT employee_id, salary, commission_pct, salary + salary * commission_pct 
+FROM employees;
+
+SELECT employee_id, salary, commission_pct, salary + salary * nvl(commission_pct,0) nvl_new_sal 
+FROM employees;--> NULL  will replace by 0.
+salary   commsn    output
+  2500     0.2       2500*0.2=500+2500=3000  
+  5500     NULL       5500
+
+```
+
+![Screenshot (109)](https://github.com/DhrupalCS/Database/assets/138115821/309af67b-dc98-4914-b889-576f5bc4ccef)
+
+![Screenshot (110)](https://github.com/DhrupalCS/Database/assets/138115821/76a01900-3195-49a0-ab37-142730e785e4)
+
+```
+SELECT first_name, last_name, 
+length(first_name) len1, length(first_name) len2, 
+nullif(length(first_name),length(last_name)) result
+FROM employees;
+```
+
+![Screenshot (111)](https://github.com/DhrupalCS/Database/assets/138115821/9f3b92f0-03ba-4628-9a50-170600c31f2a)
+
+
+```
+SELECT coalesce(null,null,null,1,2,3, null) FROM dual;
+SELECT coalesce(null,null,null,null) FROM dual;
+
+SELECT state_province, city, coalesce(state_province,city) FROM locations;
+
+city & state has almost same name but state has multiple NULL value 
+so by doing this where state is null, it;ll take city value.
+```
+
+> # Conditional Expressions
+
+## CASE Expressions
+
+
+
+
