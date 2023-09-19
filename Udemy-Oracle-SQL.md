@@ -2004,4 +2004,115 @@ so by doing this where state is null, it;ll take city value.
 
 
 
+![Screenshot (112)](https://github.com/DhrupalCS/Database/assets/138115821/132d4136-3c63-4210-8f71-6348ff13891d)
+![Screenshot (113)](https://github.com/DhrupalCS/Database/assets/138115821/ab0edabe-4643-4c7e-8d3f-b8d078bb16c6)
+![Screenshot (114)](https://github.com/DhrupalCS/Database/assets/138115821/841ae970-4de9-4b8f-b73d-ea396f91023d)
+
+
+* The CASE expression facilitates if-then-else conditional logic. There are two variants of the CASE expression. The simple CASE expression lists the conditional search item once, and equality to the search item is tested by each comparison expression. The searched CASE expression lists a separate condition for each comparison expression. So the simple case expression takes at least 3 mandatory parameters but it can take more also. CASE expression WHEN comparison_expression THEN return_expression END;
+
+```
+--Example 1: (Buna bir bak istersen böyle yaptım ama fontu büyüttük ya senin SQL developerda sığarmı böyle)
+SELECT first_name, last_name, job_id, salary, CASE job_id 
+                             		  WHEN 'ST_CLERK' THEN salary * 1.2
+       					  WHEN 'SA_REP'   THEN salary * 1.3
+       					  WHEN 'IT_PROG'  THEN salary * 1.4
+       				       	  ELSE 0 
+    				         END "UPDATED SALARY"
+FROM employees;
+
+--Example 2:
+SELECT first_name, last_name, job_id, salary, 
+    CASE job_id 
+       WHEN 'ST_CLERK' THEN salary * 1.2
+       WHEN 'SA_REP'   THEN salary * 1.3
+       WHEN 'IT_PROG'  THEN salary * 1.4
+       ELSE salary 
+    END "UPDATED SALARY"
+FROM employees;
+
+--Example 3:
+SELECT first_name, last_name, job_id, salary, 
+    CASE
+       WHEN job_id = 'ST_CLERK' THEN salary*1.2
+       WHEN job_id = 'SA_REP'   THEN salary*1.3
+       WHEN job_id = 'IT_PROG'  THEN salary*1.4
+       ELSE salary 
+    END "UPDATED SALARY"
+FROM employees;
+
+--Example 4:
+SELECT first_name, last_name, job_id, salary, 
+    CASE    WHEN job_id = 'ST_CLERK' THEN salary*1.2
+            WHEN job_id = 'SA_REP'   THEN salary*1.3
+            WHEN job_id = 'IT_PROG'  THEN salary*1.4
+            WHEN last_name = 'King'  THEN 2*salary
+            ELSE salary END "UPDATED SALARY"
+FROM employees;
+
+--Example 5: 
+SELECT first_name, last_name, job_id, salary, 
+    CASE    
+       WHEN job_id = 'AD_PRES'  THEN salary*1.2  --> if a particular rows applies multiple condition then I'll run the very first condition
+       WHEN job_id = 'SA_REP'   THEN salary*1.3
+       WHEN job_id = 'IT_PROG'  THEN salary*1.4
+       WHEN last_name = 'King'  THEN 2*salary     --> multiple column can only done in search case expression
+       ELSE salary 
+    END "UPDATED SALARY"
+FROM employees;
+```
+
+
+![Screenshot (115)](https://github.com/DhrupalCS/Database/assets/138115821/23d4361d-9d46-40b8-8441-ff9fd5554c40)
+
+```
+--Example 6:
+
+SELECT first_name, last_name, job_id, salary 
+FROM employees 
+WHERE (CASE 
+          WHEN job_id = 'IT_PROG' AND salary > 5000 THEN 1
+          WHEN job_id = 'SA_MAN' AND salary > 10000 THEN 1
+          ELSE 0 
+       END) = 1;
+```
+
+
+## Decode Function
+
+![Screenshot (116)](https://github.com/DhrupalCS/Database/assets/138115821/db2e4190-edff-4296-a623-c4624f834012)
+
+![Screenshot (117)](https://github.com/DhrupalCS/Database/assets/138115821/f03fa4be-3363-491d-9a0d-d0bbe88dd025)
+
+```
+SELECT DECODE (1, 1,'One', 2,'Two') result FROM dual;
+
+SELECT DECODE (25, 1,'One', 2,'Two',3,'Three','Not Found') result FROM dual;
+
+SELECT first_name, last_name, job_id, salary,
+       DECODE(job_id,'ST_CLERK',salary*1.20,
+                     'SA_REP'  ,salary*1.30,
+                     'IT_PROG' ,salary*1.50 ) as updated_salary
+FROM EMPLOYEES;
+
+SELECT first_name, last_name, job_id, salary,
+       DECODE(job_id,'ST_CLERK', salary*1.20,
+                     'SA_REP'  , salary*1.30,
+                     'IT_PROG' , salary*1.50,
+                      salary) as updated_salary
+FROM EMPLOYEES;
+
+```
+
+> # Reporting aggregated data using Group Functions
+
+## Group Functions
+
+![Screenshot (118)](https://github.com/DhrupalCS/Database/assets/138115821/1143a696-a5d3-42b6-b3e9-35844b0d0aee)
+![Screenshot (119)](https://github.com/DhrupalCS/Database/assets/138115821/4f078247-f46d-4e0b-896f-7f4f2e8e4d1e)
+
+* So why do we need to use the group functions? Let me explain this with some real world scenarios. Assume that you're working in a company. Your managers may want to know how many employees the company has, or they may request from you to find the employees who earn the maximum salary among the IT programmers, for example. Or as an employer, they may wonder what the average salary your company pays to its employees. Or they may want to know how many employees earn more than 10,000 salary. There might be so many questions like this that you need to answer quickly. We frequently need this kind of information or some reports that include this type of info. In business life. So how can we find this information in the database? As you might guess, this kind of information can easily be acquired using the group functions. So how do we use the group functions?
+
+![Screenshot (120)](https://github.com/DhrupalCS/Database/assets/138115821/bbcc65d9-efad-471d-a6e6-ef021d08ea1f)
+
 
