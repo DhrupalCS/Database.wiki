@@ -90,18 +90,20 @@ MySQL, Oracle, PostgreSQL, Microsoft SQL Server, MongoDB, Redis, Elasticsearch, 
 
 * Below, we’ll discuss the following list of SQL databases:
 
-MySQL
-MariaDB
-Oracle
-PostgreSQL
-MSSQL
-SQLite
-and will complement it with such NoSQL databases as:
+1. MySQL
+2. MariaDB
+3. Oracle
+4. PostgreSQL
+5. MSSQL
+6. SQLite
 
-MongoDB
-Redis
-Cassandra
-Elasticsearch
-Firebase
-Amazon DynamoDB
-The screenshot below reflects the popularity of these and a few other databases.
+* and will complement it with such NoSQL databases as:
+
+1. MongoDB
+2. Redis
+3. Cassandra
+4. Elasticsearch
+5. Firebase
+6. Amazon DynamoDB
+
+* The screenshot below reflects the popularity of these and a few other databases.
