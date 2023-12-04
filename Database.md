@@ -43,18 +43,20 @@
 
 To access and use Oracle Database, you will typically need to download and install the Oracle Database software from the Oracle website. During installation, you will configure settings such as the installation directory, administrative credentials, and network connectivity. After installation, you can connect to the Oracle Database using SQL*Plus, SQL Developer, or other client tools provided by Oracle.
 
+## Others
+
 * MySQL and MS SQL are: Licensing and Pricing: MySQL is an open-source database, generally free to use, while MS SQL Server is a commercial product with a variety of licensing options.
 
 * Oracle SQL is designed to be large-scale and can support large quantities of data. MySQL does not support data partitioning and only works with static systems. Oracle SQL, however, supports data partitioning. It can also work with both static and dynamic systems.
 
 * MySQL and Oracle SQL are both RDBMSs (relational database management systems) owned by Oracle Corporation. MySQL is built to be primarily free and open-source, while Oracle is primarily built to be commercial and paid. MySQL is also more customizable than Oracle which is because Oracle is a finished product.
 
-* What are the 5 database names?
+> # What are the 5 database names?
 MySQL, Oracle, PostgreSQL, Microsoft SQL Server, MongoDB, Redis, Elasticsearch, Cassandra, MariaDB, IBM Db2.
 
 ![image](https://github.com/DhrupalCS/Database/assets/138115821/05763fef-8482-4ecf-9ed9-9146d12003d0)
 
-## Relational or SQL databases
+> # Relational or SQL databases
 * A relational database management system (RDBMS) is an information repository that organizes data into tables consisting of rows (records) and columns (attributes that contain the properties of these records). Each table represents a relation, and the rows (also called tuples) hold individual records within that relation. RDBMSs have a predefined schema with a strict structure and clear dependencies between different data points.
 
 * So tables in relational databases are connected to other tables through primary key or foreign key relationships. A primary key is a unique identifier for each record in a table, ensuring that no two records have the same value for that specific column or set of columns. On the other hand, a foreign key is a column or a set of columns in one table that refers to the primary key in another table, establishing a link between them.
@@ -69,7 +71,7 @@ MySQL, Oracle, PostgreSQL, Microsoft SQL Server, MongoDB, Redis, Elasticsearch, 
 
 * **Security**. Due to the integrated structure and data storage system, SQL databases don’t require much engineering effort to render them well-protected. They are a good choice for building and supporting complex software solutions, where any interaction has a range of consequences. One of the SQL fundamentals is ACID compliance (Atomicity, Consistency, Isolation, Durability). ACID-compliance is a preferred option if you build, for instance, eCommerce or financial applications, where database integrity is critical.
 
-## Non-relational or NoSQL databases
+> # Non-relational or NoSQL databases
 * A non-relational or non-tabular database uses different data models for storing, managing, and accessing data. The most common data models are
 
 * **document-oriented** — to store, retrieve, and manage data such as JSON documents;
@@ -107,3 +109,25 @@ MySQL, Oracle, PostgreSQL, Microsoft SQL Server, MongoDB, Redis, Elasticsearch, 
 6. Amazon DynamoDB
 
 * The screenshot below reflects the popularity of these and a few other databases.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/32321b49-2f13-4e83-8ae2-e2bacc8d2c9b)
+
+* While more detailed descriptions of the aforementioned databases await you further in the post, the table here provides a quick-look comparison against key criteria.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/507a1340-c97b-41ef-836f-28fe2054bcc8)
+
+## MySQL
+
+* [MySQL](https://www.mysql.com/) is one of the most popular relational database systems. Originally an open-source solution, MySQL is now owned by Oracle Corporation. Today, MySQL is a pillar of LAMP application software. That means it’s a part of Linux, Apache, MySQL, and Perl/PHP/[Python](https://www.altexsoft.com/blog/python-pros-and-cons/) stack. Having C and C++ under the hood, MySQL works well with such system platforms as Windows, Linux, MacOS, IRIX, and others.
+
+### **Pros of MySQL**
+
+**Free installation.** The community edition of MySQL is free to download. With a basic set of tools for individual use, [MySQL community edition](https://dev.mysql.com/downloads/) is a good option, to begin with. Of course, there are other, prepaid versions for [Enterprise](https://www.mysql.com/products/enterprise/) or [Cluster](https://www.mysql.com/downloads/clustercge/) purposes with richer functionality. Nevertheless, if your company is too small to pay for one of them, the free-to-download model is the most suitable for a fresh start.
+
+**Simple syntax and mild complexity.** MySQL’s structure and style are very plain. Developers even consider MySQL a database with a human-like language. MySQL is often used in tandem with the PHP programming language. Because they share a gentle learning curve, it’s much easier to form a team to manage your database. Also, MySQL is easy to use. For instance, most of the tasks can be executed right in the command line, reducing development steps.
+
+**Cloud compatibility.** Business-oriented by nature and originally developed for the web, MySQL is supported by the most popular cloud providers. It’s available on leading platforms like Amazon, Microsoft, and others. This makes MySQL even more attractive and gives businesses room for growth.
+
+
+
+
