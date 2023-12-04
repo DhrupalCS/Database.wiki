@@ -43,4 +43,15 @@
 
 To access and use Oracle Database, you will typically need to download and install the Oracle Database software from the Oracle website. During installation, you will configure settings such as the installation directory, administrative credentials, and network connectivity. After installation, you can connect to the Oracle Database using SQL*Plus, SQL Developer, or other client tools provided by Oracle.
 
+* MySQL and MS SQL are: Licensing and Pricing: MySQL is an open-source database, generally free to use, while MS SQL Server is a commercial product with a variety of licensing options.
+
+* Oracle SQL is designed to be large-scale and can support large quantities of data. MySQL does not support data partitioning and only works with static systems. Oracle SQL, however, supports data partitioning. It can also work with both static and dynamic systems.
+
+* MySQL and Oracle SQL are both RDBMSs (relational database management systems) owned by Oracle Corporation. MySQL is built to be primarily free and open-source, while Oracle is primarily built to be commercial and paid. MySQL is also more customizable than Oracle which is because Oracle is a finished product.
+
+* 
+What are the 5 database names?
+MySQL, Oracle, PostgreSQL, Microsoft SQL Server, MongoDB, Redis, Elasticsearch, Cassandra, MariaDB, IBM Db2.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/05763fef-8482-4ecf-9ed9-9146d12003d0)
 
