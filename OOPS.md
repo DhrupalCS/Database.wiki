@@ -13,7 +13,7 @@
 
 
 ***
-> How do we Develop Applications?
+### How do we Develop Applications?
 * Object-Oriented Programming is a strategy that provides some principles for developing applications or software. It is a methodology. Like OOPs, other methodologies exist, such as Structured Programming, Procedural Programming, or Modular Programming. But nowadays, one of the well-known and famous styles is Object Orientation, i.e., Object-Oriented Programming.
 
 * Nowadays, almost all the latest programming languages support object orientation. This object orientation is more related to the designing of software, and this deals with the internal design of the software, not the external design. So, it is nowhere related to the users of the software. It is related to the programmers who are working on developing software.
@@ -24,7 +24,7 @@
 
 * So, the Object Orientation all depends on how we see the internal system or understand the internal system. So, if you understand the system ideally and if your perspective is very clear, you can develop a better system.
 
-### >  Object-Oriented vs Modular Programming
+### Object-Oriented vs Modular Programming
 
 * Now, I will explain to you Object Orientation by comparing it with Modular Programming. The reason is that people who came to learn C# already know the C language. The C programming language supports Modular or Procedural Programming. Based on that, I can give you an idea of how object orientation differs from modular programming. Let us compare Object-Oriented vs Modular Programming through some examples.
 
@@ -42,5 +42,108 @@
 
 * In Modular Programming, the system was a collection of functions. So, if you compare them now, in modular programming, we are looking at the very close level, and in object-oriented programming, we are looking at a little far away level.
 
-### > Why Object Orientation?
+### Why Object Orientation?
+
+* Let us talk about a manufacturing firm which manufactures cars or vehicles. If you look at that manufacturing farm, then it may be working in the form of departments like one is an inventory department that maintains the stock of raw materials and one is manufacturing, which is the production work that they do, and one department will be looking at sales and one department is looking at marketing. One is about payroll, and one is for accounts, and so on. So, there may be many departments.
+
+* Suppose you are developing software only for payroll or inventory purposes. In that case, you may look at the system just like a modular approach, and in that, you can find functions like placing an order and checking the item in stock. These types of things can have a set of functions so that you can develop the software only for the inventory system as a collection of functions. Still, when developing software for the entire organization, you must see things in objects.
+
+* So, the inventory item is an object, an employee is an object, an account is an object, and a product manufacturer is an object. The machines used for production are an object. So, all these things are objects. Here, you need to see things in the form of objects and define their data and the functions that they’re performing. We are looking at the system at a higher level. So, we can adopt object orientation.
+
+### What are the Problems of Modular Programming?
+
+* Modular programming has the following problems.
+
+1. Reusability
+2. Extensibility
+3. Simplicity
+4. Maintainability
+
+![Screenshot 2024-03-04 173035](https://github.com/DhrupalCS/Database/assets/138115821/edff174f-821d-4bdf-b11d-6ffd6cc22c42)
+
+* **Reusability**:  In Modular Programming, we must write the same code or logic at multiple places, increasing code duplication. Later, if we want to change the logic, we must change it everywhere.
+
+* **Extensibility**: It is not possible in modular programming to extend the features of a function. Suppose you have a function and you want to extend it with some additional features; then it is not possible. You have to create an entirely new function and then change the function as per your requirement.
+
+* **Simplicity**: As extensibility and reusability are impossible in Modular Programming, we usually end up with many functions and scattered code.
+
+* **Maintainability**: As we don’t have Reusability, Extensibility, and Simplicity in modular Programming, it is very difficult to manage and maintain the application code.
+
+### How Can We Overcome Modular Programming Problems?
+
+* We can overcome the modular programming problems (Reusability, Extensibility, Simplicity, and Maintainability) using Object-Oriented Programming. OOPs provide some principles, and using those principles, we can overcome Modular Programming Problems.
+
+### What Is Object-Oriented Programming?
+
+* Let us understand Object-Oriented Programming, i.e., OOP concepts using C#. Object-oriented programming (OOPs) in C# is a design approach where we think in terms of real-world objects rather than functions or methods. Unlike procedural programming language, in OOPs, programs are organized around objects and data rather than action and logic. Please have a look at the following diagram to understand this better.
+
+![Screenshot 2024-03-04 173805](https://github.com/DhrupalCS/Database/assets/138115821/9905fa3d-9b28-49f6-bfbb-a6dee6073c59)
+
+**Reusability**:
+* To address reusability, object-oriented programming provides something called Classes and Objects. So, rather than copy-pasting the same code repeatedly in different places, you can create a class and make an instance of the class, which is called an object, and reuse it whenever you want.
+
+**Extensibility**:
+* Suppose you have a function and want to extend it with some new features that were impossible with functional programming. You have to create an entirely new function and then change the whole function to whatever you want. OOPs, this problem is addressed using concepts called Inheritance, Aggregation, and Composition. In our upcoming article, we will discuss all these concepts in detail.
+
+**Simplicity**:
+* Because we don’t have extensibility and reusability in modular programming, we end up with lots of functions and scattered code, and from anywhere we can access the functions, security is less. In OOPs, this problem is addressed using Abstraction, Encapsulation, and Polymorphism concepts.
+
+**Maintainability**:
+* As OOPs address Reusability, Extensibility, and Simplicity, we have good, maintainable, and clean code, increasing the application’s maintainability.
+
+### What are the OOPs Principles or OOPs Concepts in C#?
+
+* OOPs provide 4 principles. They are
+
+1. Encapsulation
+2. Inheritance
+3. Polymorphism
+4. Abstraction
+
+* **Note**: Don’t consider Class and Objects as OOPs principle. We use classes and objects to implement OOP Principles.
+
+### Why do we need Object-Oriented Programming (OOPs) in C#?
+
+* We need real-world objects in a project because real-world objects are part of our business. As we are developing applications (software) for automating the business, we must create business-related real-world objects in the project.
+
+* For example, to automate the Bank business, we must create real-world objects like Customers, Managers, Clerks, Office Assistants, Marketing Executives, Computers, Printers, Chairs, tables, etc. So, along with the Bank object, we must also create all the above objects because, without all the above objects, we cannot run a Bank business. Technically, we call the above objects business objects.
+
+### What types of programming languages come under the OOP system?
+
+* The programming languages that implement all the four principles provided by OOPs are called object-oriented programming languages, for example, Java, C#, C++, etc.
+
+### Advantages of OOP in C#:
+
+* Here’s a summary of the key advantages and disadvantages of using OOP concepts in C#:
+
+* **Modularity**: OOP promotes modular code by encapsulating data and behavior within classes. This makes managing and maintaining large codebases easier since you can work on individual classes independently.
+
+* **Code Reusability**: Inheritance allows you to create new classes by reusing existing ones (base classes). This reduces code duplication and promotes a “write once, use many times” approach.
+
+* **Abstraction**: OOP allows you to create abstract classes and interfaces that define a contract without providing implementation details. Abstraction simplifies complex systems by hiding unnecessary details.
+
+* **Polymorphism**: Polymorphism enables you to write code that can work with objects of different classes through a common interface or base class. This flexibility simplifies code and allows for extensibility.
+
+* **Encapsulation**: Encapsulation restricts access to the internal state of objects, promoting data integrity and security. You can control access to fields and methods using access modifiers like public, private, protected, and internal.
+
+* **Maintenance and Debugging**: OOP’s modular and organized structure makes debugging and maintaining code easier. Changes in one class typically have limited impact on other parts of the code.
+
+* **Scalability**: OOP principles can help create scalable and extensible software systems. New features can often be added by creating new classes and extending existing ones without modifying the existing code.
+
+* **Readability**: OOP promotes code that is more human-readable and self-explanatory. Classes and objects map closely to real-world entities and interactions, making it easier for developers to understand the code’s purpose.
+
+### Points to Remember:
+
+* Object-oriented programming Principles or OOP Concepts in C# are design principles that suggest how we should develop a program so that we can reuse it from other layers of the project effectively and with high scalability.
+
+* Scalability means we have to develop the project in such a way that it should accept future changes without making major changes to the project. Small changes also should be accepted from external files like properties files, XML files, etc. Scalability is achieved by developing classes by integrating them in a loosely coupled way.
+
+* We should develop the project with scalability as there will be business growth. Due to the business growth, we must add required changes to the project with minimal modifications.
+
+* As a developer, we must remember that in the initial stage of business, the customer never makes a significant investment. As the business grows, customers increase investment according to the growing requirements added to the projects. To add those new requirements, we should not design the project entirely.
+
+* So, we must strictly design the project by following OOP principles, even though they are not needed at the initial stage, but for accepting future changes.
+
+# Class and Objects in C#
+
 
