@@ -54,10 +54,10 @@
 
 * Modular programming has the following problems.
 
-**1. Reusability**
-**2. Extensibility**
-**3. Simplicity**
-**4. Maintainability**
+1. Reusability
+2. Extensibility
+3. Simplicity
+4. Maintainability
 
 ![Screenshot 2024-03-04 173035](https://github.com/DhrupalCS/Database/assets/138115821/edff174f-821d-4bdf-b11d-6ffd6cc22c42)
 
@@ -95,10 +95,10 @@
 
 * OOPs provide 4 principles. They are
 
-**1. Encapsulation**
-**2. Inheritance**
-**3. Polymorphism**
-**4. Abstraction**
+1. Encapsulation
+2. Inheritance
+3. Polymorphism
+4. Abstraction
 
 * **Note**: Don’t consider Class and Objects as OOPs principle. We use classes and objects to implement OOP Principles.
 
@@ -147,11 +147,11 @@ flexibility simplifies code and allows for extensibility.
 
 ###  Class and Objects in C#
 
-**1. Class and Objects from Layman’s Point of View.**
-**2. Class and Objects from Programming Language Point of View.**
-**3. How can we create a Class and Object in C#?**
-**4. Difference between Class and Objects in C#**
-**5. Types of classes in C#**
+1. Class and Objects from Layman’s Point of View.
+2. Class and Objects from Programming Language Point of View.
+3. How can we create a Class and Object in C#?
+4. Difference between Class and Objects in C#
+5. Types of classes in C#
 
 ### Class and Objects from Layman’s Point of View
 
