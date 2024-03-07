@@ -2,14 +2,14 @@
 
 *  Object-oriented programming, commonly known as OOPs, is a technique, not a technology. It means it doesn’t provide any syntaxes or APIs; instead, it provides suggestions to design and develop objects in programming languages.
 
-**1. What are the Problems of Functional Programming?**
-**2. How can we Overcome the Functional Programming Problem?**
-**3. What Is Object-Oriented Programming in C#?**
-**4. What are the OOP principles?**
-**5. Why do we need Object Oriented Programming in C#?**
-**6. Why do we need real-world objects in a Project?**
-**7. What types of programming languages come under the OOP system?**
-**8. Advantages and Disadvantages of Object-Oriented Programming in C#**
+1. What are the Problems of Functional Programming?
+2. How can we Overcome the Functional Programming Problem?
+3. What Is Object-Oriented Programming in C#?
+4. What are the OOP principles?
+5. Why do we need Object Oriented Programming in C#?
+6. Why do we need real-world objects in a Project?
+7. What types of programming languages come under the OOP system?
+8. Advantages and Disadvantages of Object-Oriented Programming in C#
 
 
 *******
