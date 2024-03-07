@@ -221,3 +221,26 @@ flexibility simplifies code and allows for extensibility.
 3. Sealed Class
 4. Partial Class
 5. Static Class
+
+### Constructors
+
+* Object-oriented programming is all about writing code inside a class. A class is a collection of members like fields, methods, constructors, etc. Inside a class one of the most important members present is called Constructor.
+
+### What is a Constructor in C#?
+* It is a special method present inside a class responsible for initializing the variables of that class.
+
+* Constructor is an operation that creates an object and/or initializes its state. 
+
+* Constructor is a method used to initialize the state of an object, and it gets invoked at the time of object creation. 
+
+* Rules for constructor are:
+1. Constructor Name should be same as class name.
+2. Constructor must have no return type.
+
+* The name of the constructor method is exactly the same name as the class in which it was present. You cannot change the name. If your class name is Employee, then the name of the constructor method is going to be Employee, and if your class name is Student, then the constrictor name is also going to be Student.
+
+* The constructor method does not return any value. That means it is a non-value returning method. Generally, methods are of two types i.e. value returning and non-value returning and constructors are purely non-value returning. That is, they never return any value.
+
+### Example to Understand Constructor in C#
+* Each and every class requires this constructor if we want to create the instance of the class. If we don’t have a constructor, then we cannot create an instance of the class. At this point, you have one doubt, earlier we defined many classes but we never used a constructor, but still, we are able to create the instance of the class, how? Let us clarify this doubt. Suppose, we have a class as follows:
+
