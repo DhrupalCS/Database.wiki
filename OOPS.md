@@ -173,7 +173,7 @@ flexibility simplifies code and allows for extensibility.
 
 ### Class and Objects from Programming Language Point of View
 
-*Here we are going to understand the class and objects from the C# programming language point of view. But this is also applicable to any object-oriented programming language like java and C++.
+* Here we are going to understand the class and objects from the C# programming language point of view. But this is also applicable to any object-oriented programming language like java and C++.
 
 **Class:**
 * A class is simply a user-defined data type that represents both state and behavior. The state represents the properties and behavior is the action that objects can perform. In other words, we can say that a class is the blueprint/plan/template that describes the details of an object. A class is a blueprint from which the individual objects are created. In C#, a Class is composed of three things i.e. a name, attributes, and operations.
