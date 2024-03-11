@@ -236,6 +236,8 @@ flexibility simplifies code and allows for extensibility.
 * Rules for constructor are:
 1. Constructor Name should be same as class name.
 2. Constructor must have no return type.
+3. Automatically call when object of class is created 
+4. Used to initialize the members of class 
 
 * The name of the constructor method is exactly the same name as the class in which it was present. You cannot change the name. If your class name is Employee, then the name of the constructor method is going to be Employee, and if your class name is Student, then the constrictor name is also going to be Student.
 
@@ -273,3 +275,53 @@ flexibility simplifies code and allows for extensibility.
 ### Example to Understand Implicitly Constructor in C#:
 
 * In the below example, we are creating a class with three variables and in the class, we have not defined any constructor explicitly. So, here compiler will provide the implicit constructor and will initialize the variables with the default value. Then from the Main method, we create an instance of the class and print the values of the variables and it should print the default values based on the variable type. For example, for int, the default value is 0, for bool the default value is false, and for string or object the default is null. And this default initialization is done by the implicit constructor which is given by the compiler.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/4175f85c-3df7-42bb-8c93-a4e55fecd69d)
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/86d07409-5903-43b6-89c3-dd9ea26c1c68)
+
+### How to Define the Constructor Explicitly in C#?
+* We can also define the constructor explicitly in C#. The following is the explicit constructor syntax.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/924d816e-ad7f-4356-a238-38f0a8a16cec)
+
+* Whenever we are creating an instance, there will be a call to the class constructor. For a better understanding, please have a look at the below example. Here, we defined one parameter less constructor explicitly, and then from the Main method, we create an instance. When we create the instance, it will make a call to the constructor, and the statements written inside the constructor will be executed. In this case, it will execute the print statement in the console.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/3b1f55ac-bdc7-484a-a452-4e3a09c98a31)
+
+* One more important point that you need to remember is, how many instances you created, and that many times the constructor is called for us. Let us prove this. Please modify the example code as follows. Here, I am creating the instance four times and it should and must call the constructor 4 times and we should see the print statement four times in the console window.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/99040a22-2d12-4391-a85e-d9e5f8516ca5)
+
+### We should not use the word Implicitly while calling the constructor in C#, why?
+* See, if we are not defining any constructor explicitly, then the compiler will provide the constructor which is called Implicitly Constructor. See, the following example. If you move the mouse pointer over the Test class, then you will see the following. Here, Test is a class present under the ConsructorDemo namespace.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/ad46c5c1-d8ff-4b75-b06e-348b2df75012)
+
+* Now, move the mouse pointer to Test() as shown in the below image. Here, the first Test is the class name and the second Test() is the constructor. That means we are calling the constructor explicitly.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/cd8ffb29-8952-47cd-8600-5a3ec89d76f9)
+
+* Here, we are explicitly making a call to the constructor and when we call the constructor, the implicit constructor which is provided by the compiler is called and will initialize the variables.
+
+* Now coming to the ExplicitConstructor example, we are also doing the same thing. Please have a look at the below example. If you move the mouse pointer over the ExplicitConstructor class, then you will see the following. Here, ExplicitConstructor is a class present under the ConsructorDemo namespace.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/3ea6b004-0ece-433a-8014-c266106eaf05)
+
+* Now, move the mouse pointer to ExplicitConstructor() as shown in the below image. Here, the first ExplicitConstructor is the class name and the second ExplicitConstructor() is the constructor. That means we are calling the constructor explicitly.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/dae62638-61fb-469d-a054-34eeac35d56d)
+
+* Here, we are explicitly making a call to the constructor and when we call the constructor, the explicit constructor which is provided by us is called and will initialize the variables. So, here you might be confused with terms. Defining and calling.
+
+### Defining and Calling Constructor in C#:
+
+* **Defining**: Defining a constructor means implementing a constructor in your class. Defining can be two types i.e. Implicit and Explicit. Implicit means the compiler will define the constructor. Explicit means we as a programmer define the constructor. The following code shows defining a constructor explicitly.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/ac3ccb47-4449-4908-835a-42f276d897e9)
+
+* **Calling**: Whenever we are creating the instance, we are calling the constructor. Calling is Explicit. We should only call. There is no implicit call to the constructor. For a better understanding, please have a look at the below code.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/b0656a62-b83e-46b0-83df-d64807d51aa6)
+
+* The calling should be done explicitly by us. That may be an implicit or explicit constructor but calling the constructor should be explicit.
