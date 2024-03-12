@@ -6,7 +6,7 @@
 
 ### Extension
 * To customize Business Central, you would typically develop one or more extension(s), also referred to as apps. Extensions is a programming model where functionality is defined as an addition to existing objects and it defines how these objects are different or modify the behavior of the solution.
-** What types of customizations can be performed using extensions?**
+### **What types of customizations can be performed using extensions?**
 * You can use extensions to customize the user interface, business logic, and data model of Dynamics 365 Business Central. For example, you could use an extension to add a new field to a page or to add a new table to the database.
 
 ### What is AL?
