@@ -1,6 +1,9 @@
 ### What is Dynamics 365 Business Central?
 * Dynamics 365 Business Central is a cloud-based business management solution that helps companies connect their financials, sales, service, and operations to streamline business processes, improve customer interactions, and make better decisions.
 
+### What does Dynamics 365 Business Central do?
+* Dynamics 365 Business Central enables you to streamline your financial close and get real-time visibility into the performance of your business. You can easily share your information in a secure manner with an accountant and gain more control over your budgets and cashflow.
+
 ### Extension
 * To customize Business Central, you would typically develop one or more extension(s), also referred to as apps. Extensions is a programming model where functionality is defined as an addition to existing objects and it defines how these objects are different or modify the behavior of the solution.
 ** What types of customizations can be performed using extensions?**
