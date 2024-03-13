@@ -134,7 +134,7 @@ class ABC
 5. Protected Internal
 6. Private Protected
 
-20. Encapsulation
+**20. Encapsulation**
 * Hides the Complexity.
 
 * Encapsulation is defined as the wrapping up of data and information in a single unit.
@@ -150,61 +150,121 @@ class ABC
 
 * **School/Office Bag** - The bag contains different stuff like a Pen, Pencil, Notebook, etc it. To get any stuff, you need to open that bag. Similarly, an encapsulation unit contains its data and behavior within it, and in order to access them, you need an object of that unit.
 
-* **Tech Example**
+* Access Specifiers
+* public: The public members can be accessed by any other code in the same assembly or another assembly that references it.
+* private: The private members can be accessed only by code in the same class.
+* protected: The protected Members in C# are available within the same class as well as to the classes that are derived from that class.
+* internal: The internal members can be accessed by any code in the same assembly but not from another assembly.
+* protected internal: The protected internal members can be accessed by any code in the assembly in which it’s declared or from within a derived class in another assembly.
+* private protected: The private protected members can be accessed by types derived from the class that is declared within its containing assembly.
 ```
+using System;
 namespace EncapsulationDemo
 {
-    class Bank
+    public class Bank
     {
-        public long AccountNumber;
-        public string Name;
-        public int Balance;
+        //Hiding class data by declaring the variable as private
+        private double balance;
 
-        public void GetBalance()
+        //Creating public Setter and Getter methods
+
+        //Public Getter Method
+        //This method is used to return the data stored in the balance variable
+        public double GetBalance()
         {
+            //add validation logic if needed
+            return balance;
         }
-        public void WithdrawAmount()
+
+        //Public Setter Method
+        //This method is used to stored the data  in the balance variable
+        public void SetBalance(double balance)
         {
-        }
-        public void Deposit()
-        {
+            // add validation logic to check whether data is correct or not
+            this.balance = balance;
         }
     }
-}
-```
-
-* **Explanation** - Here, the class Bank is an example of Encapsulation. The variables(AccountNumber, Name, and Balance) and methods(GetBalance, WithdrawAmount, and Deposit) of the class are bound in a single unit, which is the Bank class. Here, the encapsulation binds the implementation details of the Bank class with it and hides it from other classes.
-
-* If other classes want to access these details, they need to create the object of the Bank class to access its data and behavior, as shown in the code below.
-
-```
-namespace EncapsulationDemo
-{
     class Program
     {
-        static void Main(string[] args)
+        public static void Main()
         {
             Bank bank = new Bank();
-            bank.AccountNumber = 12345678;
-            bank.Name = "Pranata";
-            bank.GetBalance();
-            bank.WithdrawAmount();
+            //You cannot access the Private Variable
+            //bank.balance; //Compile Time Error
+
+            //You can access the private variable via public setter and getter methods
+            bank.SetBalance(500);
+            Console.WriteLine(bank.GetBalance());
+            Console.ReadKey();
         }
     }
 }
 ```
+* **With Exception**
 
+```
+using System;
+namespace EncapsulationDemo
+{
+    public class Bank
+    {
+        private int Amount;
+        public int GetAmount()
+        {
+            return Amount;
+        }
+        public void SetAmount(int Amount)
+        {
+            if (Amount > 0)
+            {
+                this.Amount = Amount;
+            }
+            else
+            {
+                throw new Exception("Please Pass a Positive Value");
+            }
+        }
+    }
+    class Program
+    {
+        public static void Main()
+        {
+            try
+            {
+                Bank bank = new Bank();
+                //We cannot access the Amount Variable directly
+                //bank.Amount = 50; //Compile Time Error
+                //Console.WriteLine(bank.Amount); //Compile Time Error
+
+                //Setting Positive Value
+                bank.SetAmount(10);
+                Console.WriteLine(bank.GetAmount());
+
+                //Setting Negative Value
+                bank.SetAmount(-150);
+                Console.WriteLine(bank.GetAmount());
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+           
+            Console.ReadKey();
+        }
+    }
+}
+```
 * The biggest advantage of Encapsulation is Data Hiding.
 
-21. **Data Hiding**
+**21. Data Hiding**
 * Hide the internal data from outside the class.
 * Data hiding or Information Hiding is a Process in which we hide internal data from outside the world. The purpose of data hiding is to protect the data from misuse by the outside world. Data hiding is also known as Data Encapsulation. Without the Encapsulation Principle, we cannot achieve data hiding.
 
-22. **How can we Implement Data Hiding or Data Encapsulation**?
+**22. How can we Implement Data Hiding or Data Encapsulation**?
 * By declaring the variables as private (to restrict their direct access from outside the class)
 * By defining one pair of public setter and getter methods or properties to access private variables from outside the class.
 
-23. Abstraction: 
+**23. Abstraction: **
 * Show only the necessary things.
 * This type only shows the required information about the data and hides the unnecessary data.
 * Abstraction is the method of hiding unnecessary details from the necessary ones. It is one of the main features of OOPs. 
@@ -282,3 +342,5 @@ class MyChildClass: MyBaseClass
 }
 ```
 * Here the essential things is the abstract method which must be overridden. If we add any number of non-abstract method, the child class wont care. So Getting the essential information is Abstraction.
+
+27. 
