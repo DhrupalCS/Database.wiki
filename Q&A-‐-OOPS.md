@@ -102,10 +102,10 @@ class ABC
 **15. Why do we need constructors?**
 * Whenever an instance of a class or a struct is created, its constructor is called. A class or struct may have multiple constructors that take different arguments. Constructors enable the programmer to set default values, limit instantiation, and write code that is flexible and easy to read.
 
-**16. Static vs Non-Static Conatructor**
+**16. Static vs Non-Static Constructor**
 * Static constructors are implicitly called whereas non-static constructors are explicitly called.
 
-17. What is Destructor?
+**17. What is Destructor?**
 * Contrary to constructors, which initialize objects and specify space for them, Destructors are also special methods. But destructors free up the resources and memory occupied by an object. Destructors are automatically called when an object is being destroyed.
 * Destructors which are also called Finalizers are used to perform any necessary final clean-up when a class instance is being collected by the garbage collector.
 * The Destructor is also a special type of method present in a class, just like a constructor, having the same name as the class name but prefixed with ~ tilde. The Constructor is Explicitly called when the object of the class is created. On the other hand, the Destructor is Implicitly Called when the object of the class is destroyed.
@@ -361,3 +361,71 @@ So exception handling is the mechanism for identifying the undesirable states th
 
 * Garbage collection refers to this mechanism of handling the memory in the program. Through garbage collection, the unwanted memory is freed up by removing the objects that are no longer needed.
 
+**33. Inheritance**
+* Inheritance: Parent and Child Class relationships.
+* If we have 1 class with some methods and now we want to creat the another class with some #new features and also want to inheritant the features from existing class it's call inheritance. then the old class which inheritent in new class called super class and new class will be called as child/sub class
+#of that super class.
+* The members defined in one class can be consumed by another class by establishing a parent/child relationship between the classes.
+* **Implementation of Inheritance**
+![image](https://github.com/DhrupalCS/Database/assets/138115821/a9e2df5d-9ce1-41d5-a4dc-a5f1acca95f7)
+
+* A => Parent/ Base/ Superclass (all meaning the same; you can use any term)
+* B => Child/ Derived/ Subclass (all meaning the same; you can use any term)
+
+* the child class will consume all the members of the Parent class except the private members.
+
+```
+using System;
+namespace InheritanceDemo
+{
+    class A
+    {
+        public void Method1()
+        {
+            Console.WriteLine("Method 1");
+        }
+        public void Method2()
+        {
+            Console.WriteLine("Method 2");
+        }
+    }
+    class B : A
+    {
+        static void Main()
+        {
+            B obj = new B();
+            obj.Method1();
+            obj.Method2();
+            Console.ReadKey();
+        }
+    }
+}
+```
+
+**34. Types of Inheritance**
+1. Single Inheritance
+2. Multi-Level Inheritance
+3. Hierarchical Inheritance
+4. Hybrid Inheritance
+5. Multiple Inheritance
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/7be58c14-aaa1-4151-a95e-155986e038a1)
+
+**35. Single Inheritance**
+* When a class is inherited from a single base class then the inheritance is called single inheritance.
+
+**36. Multi-Level Inheritance**
+* When a derived class is created from another derived class, then such a type of inheritance is called Multilevel Inheritance.
+
+**37. Hierarchical Inheritance**
+* When more than one derived class is created from a single base class then it is called Hierarchical inheritance.
+
+**38. Hybrid Inheritance**
+* Hybrid Inheritance is implemented by combining more than one type of inheritance.
+
+**39. Multiple Inheritance**
+* When a derived class is created from more than one base class then such type of inheritance is called multiple inheritances.
+
+**40. Hierarchical real example**
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/8e79eb88-4840-45d9-8326-57ba9a42ecdb)
