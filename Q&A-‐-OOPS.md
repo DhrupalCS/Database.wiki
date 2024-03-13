@@ -264,20 +264,35 @@ namespace EncapsulationDemo
 * By declaring the variables as private (to restrict their direct access from outside the class)
 * By defining one pair of public setter and getter methods or properties to access private variables from outside the class.
 
-**23. Abstraction: **
+**23. Abstraction:**
 * Show only the necessary things.
 * This type only shows the required information about the data and hides the unnecessary data.
 * Abstraction is the method of hiding unnecessary details from the necessary ones. It is one of the main features of OOPs. 
+* The process of representing the essential features without including the background details is called Abstraction.
 * **For example** -  Consider a car. You only need to know how to run a car, and not how the wires are connected inside it. This is obtained using Abstraction
+* **Real Time Example**
+1. To take a real-time example, when we log in to any social networking site like Facebook, Twitter, LinkedIn, etc., we enter our user ID and password, and then we get logged in. Here, we don’t know how they are processing the data or what logic or algorithm they are using for login. This information is abstracted/hidden from us since they are not essential to us. This is basically what abstraction is.
 
-**24. Advantages of Data Abstraction**
+2. Another real-time example is an ATM machine. We all use ATM machines for cash withdrawals, money transfers, retrieving min-statements, etc. in our daily lives. But we don’t know internally what things are happening inside an ATM machine when we insert an ATM card for performing different kinds of operations. Information like where the server is, where the database server is, what programming language they use to write the logic, how they are validating the data, how they are implementing logic for various kinds of operations, and what SQL statements get executed on the database when we perform any operations, all these things are hidden from us. What they provide as part of the ATM machine is services (cash withdrawal, money transfer, retrieving min-statement, etc), but how these services are implemented is abstracted to us.
+
+3. Another real-world example of abstraction could be your TV remote. The remote has different functions like on/off, changing the channel, increasing/decreasing volume, etc. You can use these functionalities by just pressing the button. However, the internal mechanism of these functionalities is abstracted from us as those are not essential for us to know.
+
+4. Another example of abstraction is when you send an SMS from your mobile, you only type the text and send the message. But you don’t know the internal processing or mechanism of the message delivery system. This is nothing but abstraction.
+
+**24. What is Interface?
+* An interface refers to a special type of class, which contains methods, but not their definition. Only the declaration of methods is allowed inside an interface. To use an interface, you cannot create objects. Instead, you need to implement that interface and define the methods for their implementation.
+
+**25. What is an abstract class?
+* An abstract class is a special class containing abstract methods. The significance of abstract class is that the abstract methods inside it are not implemented and only declared. So as a result, when a subclass inherits the abstract class and needs to use its abstract methods, they need to define and implement them.
+
+**26. Advantages of Data Abstraction**
 * Helps the user to avoid writing the low-level code
 * Avoids code duplication and increases reusability.
 * Can change the internal implementation of the class independently without affecting the user.
 * Helps to increase the security of an application or program as only important details are provided to the user.
 * It reduces the complexity as well as the redundancy of the code, therefore increasing the readability.
 
-**25. How the Encapsulation is different from Abstraction? I think both are used to hide the unnecessary details? Then how they are different?**
+**27. How the Encapsulation is different from Abstraction? I think both are used to hide the unnecessary details? Then how they are different?**
 * Encapsulation - Encapsulation mainly encapsulates the object and so hides the details as well as it binds the data. So Encapsulation = Hiding + Binding the data
 * Abstraction - Abstraction is to ignore the unnecessary details and get the required details. So it also hides  the unnecessary details.
 
@@ -286,27 +301,14 @@ namespace EncapsulationDemo
 * So Encapsulation = Hiding + Binding the data
 * **How it hides the data? Real-time Example?**
 * Take the example of n-Tier application where we have an additional layer called Business Objects. This layer contains all the entities with their properties. Take an entity name: Employee. This Employee will have the class name "EmployeeBO.cs" and contains the public properties like EmpId, EmpName, Sal etc.
-* **EmployeeBO.cs**
-
-![image](https://github.com/DhrupalCS/Database/assets/138115821/72e901c1-9a8c-46e1-ba98-2512d51ce6a7)
-
-* So this is the presentation of one property in the Business object class. Now wherever we want this attribute, We just need to create the object of this class and set/get the value of EmpId as:
-```
-// set the EmpId
-EmployeeBo objEmployeeBO = new EmployeeBO();
-objEmployeeBO.EmpId = 101;
-    
-// get the EmpId
-int empId = objEmployeeBO.EmpID;
-```
-* **Now the question is where its setting or getting the value?**
-* EmpId is the public property in the EmployeeBO class and contain no value. Only _empId contains the value which is private and so it is not accessible. So binding of the data happens to the EmpId through _empID and hiding happends through _empId which is private. The Data is accessed through the Public property while the actual data is in private variable. So binding + hiding using Encapsulation.
-     
 * **Abstraction** is to ignore the unnecessary details and get the required details. So it also hides  the unnecessary details. How?
 * Abstract class is the special type of class which can contain the abstract and concrete members. If we define 
 * The member (Method/Property) as abstract, it must be overrides to the child class. We are not bothering here About the non-abstract or concrete members. Which is an unnecessary detail? If we ad an additional concrete Member in the abstract class, we need not to do anything in the child class. But if we add the abstract members, we must have to override it. So abstract doesn't care about the concrete members which are unnecessary for it and so it hides those details.
 
-**26. What is the difference between Abstraction and Encapsulation.**
+**28. What is the difference between Abstraction and Encapsulation.**
+* The Encapsulation Principle is all about data hiding (or information hiding). On the other hand, the Abstraction Principle is all about detailed hiding (implementation hiding).
+* Using the Encapsulation principle, we can protect our data, i.e., from outside the class, nobody can access the data directly. We are exposing the data through publicly exposed methods and properties. The advantage is that we can validate the data before storing and returning it. On the other hand, using the Abstraction Principle, we are exposing only the services so that the user can consume the services, but how the services/methods are implemented is hidden from the user. The user will never know how the method is implemented.
+
 * Encapsulation is the biding and hiding of the data while Abstraction is to get the essential information from the raw data.
 * e.g. Encapsulation
 ```
@@ -343,4 +345,19 @@ class MyChildClass: MyBaseClass
 ```
 * Here the essential things is the abstract method which must be overridden. If we add any number of non-abstract method, the child class wont care. So Getting the essential information is Abstraction.
 
-27. 
+**29. What are access specifiers and what is their significance?
+* Access specifiers, as the name suggests, are a special type of keywords, which are used to control or specify the accessibility of entities like classes, methods, etc. Some of the access specifiers or access modifiers include “private”, “public”, etc. These access specifiers also play a very vital role in achieving Encapsulation - one of the major features of OOPs
+
+**30. What is an exception?**
+* An exception can be considered as a special event, which is raised during the execution of a program at runtime, that brings the execution to a halt. The reason for the exception is mainly due to a position in the program, where the user wants to do something for which the program is not specified, like undesirable input.
+
+**31. What is meant by exception handling?**
+*No one wants its software to fail or crash. Exceptions are the major reason for software failure. The exceptions can be handled in the program beforehand and prevent the execution from stopping. This is known as exception handling.
+So exception handling is the mechanism for identifying the undesirable states that the program can reach and specifying the desirable outcomes of such states.
+*Try-catch is the most common method used for handling exceptions in the program.
+
+**32. What is meant by Garbage Collection in OOPs world?**
+* Object-oriented programming revolves around entities like objects. Each object consumes memory and there can be multiple objects of a class. So if these objects and their memories are not handled properly, then it might lead to certain memory-related errors and the system might fail.
+
+* Garbage collection refers to this mechanism of handling the memory in the program. Through garbage collection, the unwanted memory is freed up by removing the objects that are no longer needed.
+
