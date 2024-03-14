@@ -1,3 +1,12 @@
+1. Class - Blueprint of Object
+2. Object - Instance of class
+3. Encapsulation - Protecting our data.
+4. Polymorphism - Different behaviours in different instances
+5. Abstraction - Hiding our irrelevant data
+6. Inheritance - One property of the object acquiring another property of an object.
+7. Method - a named function or procedure, with or without parameters, that implements some behavior for a class.
+8. Field - a named property
+
 **1. What is OOPS?**
 * Object-oriented programming, commonly known as OOPs, is a technique, not a technology. It means it doesn’t provide any syntaxes or APIs; instead, it provides suggestions to design and develop objects in programming languages.
 
@@ -429,3 +438,221 @@ namespace InheritanceDemo
 **40. Hierarchical real example**
 
 ![image](https://github.com/DhrupalCS/Database/assets/138115821/8e79eb88-4840-45d9-8326-57ba9a42ecdb)
+
+**41. Why we used Inheritance. What is the benefit of this.**
+* Inheritance is a way to inherit the base class members to the child class so that we can save lot of memory.
+* let's say, if you are already having some properties defined in the base class and then if you are inheriting this base class to the child class, the extra memory need not to be wasted to declare the base class members again. While inheriting, automatically they will be inherited.
+* e.g.
+```
+class Mybase
+{
+ int i, j;
+ float z;
+}
+class MyChild: Mybase
+{
+ // no need to declare again the above variables
+ // as they will be automatically inherited.
+}
+```
+* As we need not to declare the variables again in the child class, so we have saved here 4 + 4 + 8 = 16 bytes of memory for the child class.
+Main usage of inheritance is 'Re-usability'. No need to declare variables, methods again.. If u want, then use them from base class. It reduce your code from complexity.
+
+**42. Polymorphism**
+* More than one form: An object can behave differently at different levels.
+* The word “polymorphism” means having many forms. In simple words, we can define polymorphism as the ability of a message to be displayed in more than one form. A real-life example of polymorphism is a person who at the same time can have different characteristics. A man at the same time is a father, a husband, and an employee. So the same person exhibits different behavior in different situations. This is called polymorphism.
+
+* Real Time Eg
+![image](https://github.com/DhrupalCS/Database/assets/138115821/e1b5d997-dff9-4081-ba48-af417b46118a)
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/d1cc7962-765a-4516-9ff4-2cc686dc3fe8)
+
+* **Types of Polymorphism:**
+* There are two types of polymorphism in C#. They are as follows:
+
+1. Static Polymorphism / Compile-Time Polymorphism / Early Binding
+2. Dynamic Polymorphism / Run-Time Polymorphism / Late Binding
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/c5ebf541-eac7-4433-9be7-824118abbb2e)
+
+1. Complie - Compile time polymorphism, also known as Static Polymorphism, refers to the type of Polymorphism that happens at compile time. What it means is that the compiler decides what shape or value has to be taken by the entity in the picture.
+* The Compile Time polymorphism also called as the Overloading where we have the same method name with different behaviors. By implementing the multiple prototype of the same method, we can achieve the behavior of the Overloading.
+* Also this behavior is valid only for a single class. It means we should have all the overloaded methods in the same class.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/58f3b7c0-fe88-4da6-b682-191fbbb916a1)
+
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/e2a0800d-0e33-4f60-b105-c87f8fe8db09)
+
+
+* **Operator Overloading** - Operator overloading is a compile-time polymorphism. For example, we can overload an operator ‘+’ in a class like String so that we can concatenate two strings by just using +. 
+
+
+```
+// In this program, we will see how multiple functions are created with the same name, 
+// but the compiler decides which function to call easily at the compile time itself.
+class CompileTimePolymorphism{
+   // 1st method with name add
+   public int add(int x, int y){ 
+   return x+y;
+   }
+   // 2nd method with name add
+   public int add(int x, int y, int z){
+   return x+y+z;
+   }
+   // 3rd method with name add
+   public int add(double x, int y){ 
+   return (int)x+y;
+   }
+   // 4th method with name add
+   public int add(int x, double y){ 
+   return x+(int)y;
+   }
+}
+class Test{
+   public static void main(String[] args){
+   CompileTimePolymorphism demo=new CompileTimePolymorphism();
+   // In the below statement, the Compiler looks at the argument types and decides to call method 1
+   System.out.println(demo.add(2,3));
+   // Similarly, in the below statement, the compiler calls method 2
+   System.out.println(demo.add(2,3,4));
+   // Similarly, in the below statement, the compiler calls method 4
+   System.out.println(demo.add(2,3.4));
+   // Similarly, in the below statement, the compiler calls method 3
+   System.out.println(demo.add(2.5,3)); 
+   }
+}
+```
+
+2. Run - Runtime polymorphism, also known as Dynamic Polymorphism, refers to the type of Polymorphism that happens at the run time. What it means is it can't be decided by the compiler. Therefore what shape or value has to be taken depends upon the execution. Hence the name Runtime Polymorphism.
+* The Run time polymorphism also named as the Overriding. This concept works in between classes or multiple classes or parent child classes where the child class has to get the behavior of the base class by inheriting the base class.
+* In this concept we generally have an abstract or virtual method in the base class and we override that method in the child class by using the override method.
+
+![image](https://github.com/DhrupalCS/Database/assets/138115821/70b6db91-a566-43dd-8bb7-918fd4500186)
+
+```
+class AnyVehicle{
+   public void move(){
+   System.out.println(“Any vehicle should move!!”);
+   }
+}
+class Bike extends AnyVehicle{
+   public void move(){
+   System.out.println(“Bike can move too!!”);
+   }
+}
+class Test{
+   public static void main(String[] args){
+   AnyVehicle vehicle = new Bike();
+   // In the above statement, as you can see, the object vehicle is of type AnyVehicle
+   // But the output of the below statement will be “Bike can move too!!”, 
+   // because the actual implementation of object ‘vehicle’ is decided during runtime vehicle.move();
+   vehicle = new AnyVehicle();
+   // Now, the output of the below statement will be “Any vehicle should move!!”, 
+   vehicle.move();
+   }
+}
+```
+
+* So now we know the Compile Time polymorphism and Run Time polymorphism. The compile time polymorphism uses the concept of early binding and Run time polymorphism uses it as the late binding.
+* In early binding, the runtime (CLR) gets the behavior in the compilation of the program. It means that the method behavior will get compiled before in the early binding.
+* In Late binding, like Overriding, the behavior of the class and methods gets by the CLR when creating the object means at runtime. So, in the late binding the behavior of the class members identified by the CLR at runtime.
+* **Now come to the next part of the question-which is good?**
+* One can’t say about the answer of this question, there are the scenarios where the early binding is good. When you have lot of objects and in that case, the early binding behavior performs well. While the late binding will be good when we have less objects. Let’s say you want the dropdown list to be loaded when you click on it and not while the loading of the page. So in some scenario, it will be good if we have while load and it will not be good when you click.
+* So it’s all depends on how you have implemented and the form structure.
+
+**43. Why we used virtual keyword.**
+* If we want to override the members of the base class, we can make them as virtual. The virtual members have the capability to override them in the child class. If they are not overridden, the base class implementation will be executed.
+* It is not the mandatory to override the virtual class members.
+```
+class MybaseClass
+{
+ public virtual void Show()
+ {
+  Console.WriteLine("hey..I am in base class");
+ }
+}
+
+class MyChild: MyBaseClass
+{
+ public override void Show()
+ {
+  Console.WriteLine("hey..I am in child class");
+ }
+}
+
+The preference will be given to child class always.
+
+public static void Main(string[] args)
+{
+ MyChild objChild = new MyChild();
+ objChild.Show(); // child class method will be called.
+}
+```
+* If a base class method needs to be overridden, it is defined using the keyword virtual (otherwise the sealed keyword is used to prevent overriding).
+
+**43. If my base class does not have virtual keyword but both class have same method , parameter and return type. then what will happen. base class method will be called or only child class method will called. **
+* By default the preference will be given to child class. The child class method will be called always. If you want to call the base class method, then you need to use the base keyword likebase.MethodName()
+
+**44. Why we use Method Overloading**
+* To reduce the memory and the good readability, we use the Overloading. This is the concept where we can have the same method name for similar work with different behavior.
+Let's say we want to get the Database connection based on the provider name to connect with different databases, we can use the overloaded methods like:
+```
+public string GetConnectionString()
+{
+ // return default connection string
+}
+public string GetConnectionString(string provider)
+{
+ // return connection string based on provider name
+}
+```
+
+**45. Why we use Method Overriding**
+* Method overriding is the concept where we can use the same method in parent as well as in child class to reduce the memory and use the similar behavior. If we don't want to change the behavior, we need not to override it. So to make the changes in the behavior, we use the overriding.
+
+**46. What is the need for OOPs?**
+* There are many reasons why OOPs is mostly preferred, but the most important among them are: 
+1. OOPs helps users to understand the software easily, although they don’t know the actual implementation.
+2. With OOPs, the readability, understandability, and maintainability of the code increase multifold.
+3. Even very big software can be easily written and managed easily using OOPs.
+
+**47 What is meant by Structured Programming?**
+* Structured Programming refers to the method of programming which consists of a completely structured control flow. Here structure refers to a block, which contains a set of rules, and has a definitive control flow, such as (if/then/else), (while and for), block structures, and subroutines.
+* Nearly all programming paradigms include Structured programming, including the OOPs model.
+
+**48. What are some advantages of using OOPs?**
+* OOPs is very helpful in solving very complex level of problems.
+* Highly complex programs can be created, handled, and maintained easily using object-oriented programming.
+* OOPs, promote code reuse, thereby reducing redundancy.
+* OOPs also helps to hide the unnecessary details with the help of Data Abstraction.
+* OOPs, are based on a bottom-up approach, unlike the Structural programming paradigm, which uses a top-down approach.
+* Polymorphism offers a lot of flexibility in OOPs.
+
+**49. Why is OOPs so popular?**
+* OOPs programming paradigm is considered as a better style of programming. Not only it helps in writing a complex piece of code easily, but it also allows users to handle and maintain them easily as well. Not only that, the main pillar of OOPs - Data Abstraction, Encapsulation, Inheritance, and Polymorphism, makes it easy for programmers to solve complex scenarios. As a result of these, OOPs is so popular.
+
+**50. How much memory does a class occupy?**
+* Classes do not consume any memory. They are just a blueprint based on which objects are created. Now when objects are created, they actually initialize the class members and methods and therefore consume memory.
+
+**51. Is it always necessary to create objects from class?**
+* No. An object is necessary to be created if the base class has non-static methods. But if the class has static methods, then objects don’t need to be created. You can call the class method directly in this case, using the class name.
+
+**52. Are there any limitations of Inheritance?
+* Yes, with more powers comes more complications. Inheritance is a very powerful feature in OOPs, but it has some limitations too. Inheritance needs more time to process, as it needs to navigate through multiple classes for its implementation. Also, the classes involved in Inheritance - the base class and the child class, are very tightly coupled together. So if one needs to make some changes, they might need to do nested changes in both classes. Inheritance might be complex for implementation, as well. So if not correctly implemented, this might lead to unexpected errors or incorrect outputs.
+
+**53. What is the difference between overloading and overriding?**
+* Overloading is a compile-time polymorphism feature in which an entity has multiple implementations with the same name. For example, Method overloading and Operator overloading.
+
+* Whereas Overriding is a runtime polymorphism feature in which an entity has the same name, but its implementation changes during execution. For example, Method overriding.
+Image
+
+**54. How is data abstraction accomplished?**
+* Data abstraction is accomplished with the help of abstract methods or abstract classes
+
+**55. How is an abstract class different from an interface?
+* Interface and abstract classes both are special types of classes that contain only the methods declaration and not their implementation. But the interface is entirely different from an abstract class. The main difference between the two is that when an interface is implemented, the subclass must define all its methods and provide its implementation. Whereas in object-oriented programming, when a subclass inherits from an abstract class with abstract methods, the subclass is generally required to provide concrete implementations for all of those abstract methods in the abstract class unless the subclass itself is declared as abstract.
+
+* Also, an abstract class can contain abstract methods as well as non-abstract methods
+
+**56. 
