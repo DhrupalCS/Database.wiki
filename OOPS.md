@@ -325,3 +325,6 @@ flexibility simplifies code and allows for extensibility.
 ![image](https://github.com/DhrupalCS/Database/assets/138115821/b0656a62-b83e-46b0-83df-d64807d51aa6)
 
 * The calling should be done explicitly by us. That may be an implicit or explicit constructor but calling the constructor should be explicit.
+
+### Types of Constructors
+
