@@ -1,6 +1,6 @@
 * In my previous role, I was responsible for several key tasks:
 1. Installing Virtual Box & Creating virtual machine & install Linux
-1. i was installing Oracle databse into user's sytem with all the configuratio n using VM.
+1. i was installing Oracle databse into user's sytem with all the configuration using VM.
 2. Installing putty & testing Connections.
 3. “WinSCP” in order to transfer files from the client machine and server machine. This is much better than the shared folder.
 4. 
