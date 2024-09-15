@@ -152,7 +152,7 @@ class ABC
 * Encapsulation is the process of binding data members and methods of a program together to do a specific job, without revealing unnecessary details.
 
 * **Data hiding**: Encapsulation is the process of hiding unwanted information, such as restricting access to any member of an object.
-* **Data binding**: Encapsulation is the process of binding the data members and the methods together as a whole, as a class.
+* **Data binding**: Encapsulation is the process of binding the data members and the methods together as a whole, as a class. Data binding is a process of binding the application UI and business logic. Any change made in the business logic will reflect directly to the application UI.
 
 * **Real World Example**
 * **Capsule** - Capsule binds all its medicinal materials within it. In the same way, Encapsulation, i.e., units (class, interface, enums, structs, etc) encloses all its data member and member functions within it.
